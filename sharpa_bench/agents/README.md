@@ -79,7 +79,7 @@ first 1–50 layouts per condition with `--layouts`. For example, add
 of at most two. Only C requires the HDR and floor directories and
 USD bindings. A shortened final variant keeps the original seeds and scene inputs.
 This is the public setting. The GrimoArena leaderboard uses unpublished layouts,
-lightings, HDRs and floors, so its scores do not compare with these.
+lightings, HDRs and floors and a fourth unpublished condition, D (hard), so its scores do not compare with these.
 
 `--num-envs` (alias `--num_envs`) caps environments per Arena run at five by
 default. Shared lighting and floor variants may produce smaller batches.

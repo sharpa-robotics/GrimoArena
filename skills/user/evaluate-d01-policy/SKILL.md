@@ -148,7 +148,7 @@ for it or wants to measure the cost of inference time.
 
      Rates are written as `SR ± h`, where h is half the width of the 95% interval. A single task uses the Wilson interval. Aggregates use a bootstrap that resamples tasks and then layouts. B and C first resample visual variants.
    - Stage score: a successful episode counts 1. A failed episode gets a share of 0.5 in proportion to the scored stages it completed.
-   - **Leaderboard average:** The mean of A, B and C with equal weights. Report it only when all three conditions are complete. Methods are ranked by average SR first, and ties are broken by the average stage score. grimo_report does not compute this average. Compute it from `conditions.<A|B|C>.task_macro.value` and `conditions.<A|B|C>.score.task_macro.value` in `summary.json`. The leaderboard's interval for the average is the Wilson 95% interval of the pooled successes and valid episodes of the three conditions (`grimo_report.wilson_interval` computes it). The full evaluation is 24 tasks × 50 layouts × 3 conditions = 3600 episodes.
+   - **Average of A, B and C:** The mean of the three conditions with equal weights. Report it only when all three are complete. To rank methods, use the average SR first and break ties by the average stage score. The leaderboard average also includes condition D, which is not public, so do not call this value a leaderboard average. grimo_report does not compute this average. Compute it from `conditions.<A|B|C>.task_macro.value` and `conditions.<A|B|C>.score.task_macro.value` in `summary.json`. The interval for the average is the Wilson 95% interval of the pooled successes and valid episodes of the three conditions (`grimo_report.wilson_interval` computes it). The full evaluation is 24 tasks × 50 layouts × 3 conditions = 3600 episodes.
    - When tasks were evaluated separately, with the same conditions and layouts, pass all `exp_runs.json` files to `--runs` and all result directories to `--results`, without `--experiment`.
    - When there are invalid episodes, `--experiment` writes `exp_rerun.yaml` in the same directory, with only the Runs that hold invalid episodes. Run it with experiment_runner into a new result directory. Then pass both the old and the new directory to `--results` and generate the report again. Results in later directories replace those in earlier ones.
 
@@ -251,6 +251,7 @@ Report to the user:
 - Absolute paths of `report.md`, `summary.json` and the video directory. With eval_checkpoint.sh, give the evaluation directory and the `status` in `eval.json`
 - Whether the dry run passed, and whether the servers you started have been stopped
 
-Also state that this is a result on the public evaluation setting. The leaderboard's layouts, the lighting of B and the
-HDR images and floors of C are not public, so the two scores cannot be compared directly. If only some layouts, tasks or
+Also state that this is a result on the public evaluation setting. The leaderboard's layouts, the lighting of B, the
+HDR images and floors of C and its fourth condition, D (hard), are not public, so the two scores cannot be compared
+directly. If only some layouts, tasks or
 conditions were evaluated, say so.

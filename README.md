@@ -31,7 +31,7 @@ learning, so their results are directly comparable.
 | **Sensors** | Stereo head camera, two wrist cameras, force and deformation on all ten fingertips |
 | **Tasks** | 24 tasks: rearrangement, articulation, assembly, tool use and whole-body coordination |
 | **Dataset** | [2,400 teleoperated demonstrations](https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena), 100 per task, in HDF5 |
-| **Evaluation** | 50 layouts per task under three conditions: A baseline, B lighting, C scene |
+| **Evaluation** | 50 layouts per task under three public conditions: A baseline, B lighting, C scene |
 | **Imitation learning** | ACT, DP, π0, π0.5, GR00T N1.7, DM0.5, LingBot-VLA, MolmoAct2, FTP-1, FastWAM, TouchWAM, OpenWAM, InternW0-Δ, Phoenix-MWA |
 | **Checkpoints** | [Trained weights](https://huggingface.co/Sharpa-Robotics/GrimoArena-checkpoints) of all 14 imitation learning policies |
 | **Robot-use agents** | RAX and ASPIRE write a program for a task; Direct-RUA acts through live model calls |
@@ -85,8 +85,8 @@ Type `/` (`$` in Codex) to list the skills, and start with this one:
 | [`/visualize-d01-policy-vs-gt`](skills/user/visualize-d01-policy-vs-gt/SKILL.md) | Plays a policy's action chunks against the recording in rerun |
 | [`/evaluate-d01-policy`](skills/user/evaluate-d01-policy/SKILL.md) | Scores a policy in closed loop on the Grimo tasks under conditions A, B and C |
 
-The leaderboard uses its own layouts, lightings and scenes, which are not published, so scores under the public setting
-do not compare with it.
+The public evaluation has conditions A, B and C. The leaderboard uses its own layouts, lightings and scenes and also
+includes a fourth condition, D (hard). These are not published, so scores under the public setting do not compare with it.
 
 To run the commands yourself, see [imitation learning policies](sharpa_policy_zoo/README.md),
 [RAX and ASPIRE](sharpa_bench/agents/README.md), [Direct-RUA](sharpa_policy_zoo/rua/README.md) and

@@ -59,7 +59,7 @@ layouts), select `--conditions A --layouts 3`.
   [GrimoArena-assets](https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena-assets); the skill has the download command. Supply paths
   on the evaluation host with the same `--hdr_dir` and `--floor_dir` flags as IL.
 - This is the public setting. The GrimoArena leaderboard uses unpublished layouts,
-  lightings, HDRs and floors, so its scores do not compare with these.
+  lightings, HDRs and floors and a fourth unpublished condition, D (hard), so its scores do not compare with these.
 
 ```sh
 # Inspect all three conditions for one task, five layouts each, without a GPU or model
