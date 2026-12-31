@@ -1,6 +1,6 @@
 <div align="center">
 
-# Grimo Arena
+# GrimoArena
 
 ### Robot-Use Agents or Imitation Learning? A Benchmark Suite for Mobile Dexterous Manipulation
 
@@ -12,11 +12,11 @@
 
 [User guide (中文)](SHARPA_USER_GUIDE.md) · [Tasks and scenes](projects/grimo/README.md) · [Policies](sharpa_policy_zoo/README.md) · [Agent programs](sharpa_bench/agents/README.md)
 
-<img src="docs/images/grimo_arena_room.jpg" alt="The simulated home of Grimo Arena, with the Sharpa Droid D01 shown at eleven tasks in one composite image" width="800">
+<img src="docs/images/grimo_arena_room.jpg" alt="The simulated home of GrimoArena, with the Sharpa Droid D01 shown at eleven tasks in one composite image" width="800">
 
 </div>
 
-Grimo Arena puts the Sharpa Droid D01, a wheeled robot with two five-finger hands and tactile fingertips, into a
+GrimoArena puts the Sharpa Droid D01, a wheeled robot with two five-finger hands and tactile fingertips, into a
 simulated home and asks it to do 24 household tasks. It runs on NVIDIA Isaac Lab and extends
 [Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena). One interface serves both robot-use agents and imitation
 learning, so their results are directly comparable.
@@ -34,7 +34,7 @@ learning, so their results are directly comparable.
 
 ## Skills
 
-Grimo Arena is meant to be used through a coding agent such as Claude Code or Codex. The skills are in the repository, so
+GrimoArena is meant to be used through a coding agent such as Claude Code or Codex. The skills are in the repository, so
 there is nothing to install. Clone it and start the agent in its folder:
 
 ```bash
@@ -45,14 +45,14 @@ claude   # or: codex
 Type `/` (`$` in Codex) to list the skills, and start with this one:
 
 ```text
-/setup-arena Set up Grimo Arena and verify the simulator.
+/setup-arena Set up GrimoArena and verify the simulator.
 ```
 
 ### Get started
 
 | Skill | What it does |
 |---|---|
-| [`/setup-arena`](skills/user/setup-arena/SKILL.md) | Installs Grimo Arena with uv or Docker and checks that the simulator runs |
+| [`/setup-arena`](skills/user/setup-arena/SKILL.md) | Installs GrimoArena with uv or Docker and checks that the simulator runs |
 
 ### Scenes and tasks
 
@@ -215,7 +215,7 @@ and the pretrained weights of each policy keep the license of their authors; see
 
 ## Acknowledgements
 
-Grimo Arena extends [Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena) and builds on
+GrimoArena extends [Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena) and builds on
 [Isaac Lab](https://github.com/isaac-sim/IsaacLab), [Isaac Sim](https://developer.nvidia.com/isaac/sim) and
 [Newton](https://github.com/newton-physics/newton). We thank their authors and the authors of the policies and agents
 included here.
