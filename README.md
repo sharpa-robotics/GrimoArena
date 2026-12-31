@@ -10,7 +10,7 @@
 [![Linux](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://releases.ubuntu.com/22.04/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-yellow.svg)](LICENSE.md)
 
-[Tutorial](https://sharpa-robotics.github.io/grimo-arena/tutorial.html) · [Tasks and scenes](projects/grimo/README.md) · [Policies](sharpa_policy_zoo/README.md) · [Agent programs](sharpa_bench/agents/README.md)
+[Tutorial](https://sharpa-robotics.github.io/grimo-arena/tutorial.html)
 
 <img src="docs/images/grimo_arena_room.jpg" alt="The simulated home of GrimoArena, with the Sharpa Droid D01 shown at eleven tasks in one composite image" width="800">
 
