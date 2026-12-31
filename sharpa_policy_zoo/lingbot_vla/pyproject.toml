@@ -1,0 +1,49 @@
+# Isolated environment for training and serving LingBot-VLA on the D01 benchmark.
+# Run from the repository root with PYTHONPATH=. so that sharpa_policy_protocol and
+# sharpa_policy_zoo are importable; see sharpa_policy_zoo/README.md.
+
+[project]
+name = "sharpa-policy-zoo-lingbot-vla"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "lingbotvla",
+    # LingBot-VLA's install.sh installs LeRobot v0.4.2 and FlashAttention 2.8.3 next to the package.
+    "lerobot==0.4.2",
+    "flash-attn==2.8.3",
+    # Pinned by LingBot-VLA's setup.py; the PyPI wheels of torch 2.8.0 use CUDA 12.8.
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "torchaudio==2.8.0",
+    # Imported by tasks/vla/train_lingbotvla.py but not declared by the package.
+    "wandb",
+    "h5py>=3.8",
+    "msgpack>=1.0",
+    "websockets>=14.0",
+    "pillow>=10.0",
+]
+
+[tool.uv]
+package = false
+# LingBot-VLA's install.sh installs LeRobot v0.4.2 first and then the package, whose exact pins replace
+# LeRobot's own requirements (torch below 2.8, datasets 4.x, torchcodec below 0.6, numpy 2 through rerun-sdk);
+# the overrides reproduce that environment.
+override-dependencies = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+    "torchaudio==2.8.0",
+    "datasets==3.6.0",
+    "torchcodec==0.6.0",
+    "numpy==1.26.4",
+]
+# Releases that require NumPy 2, which the numpy override would otherwise hide, for the packages that pip resolves
+# together with LingBot-VLA's numpy pin. opencv-python-headless and rerun-sdk come with LeRobot and keep its versions.
+# Newer pyarrow requires NumPy 2 at import without declaring it; 20.0.0 is the version the pi0 environment pins.
+constraint-dependencies = ["pandas<3", "numpydantic<2", "contourpy<1.4", "pyarrow==20.0.0"]
+
+[tool.uv.sources]
+# setup_env.sh checks out LingBot-VLA at the pinned commit into .upstream/. The package is installed editable, as
+# LingBot-VLA's install.sh does: modules in directories without __init__.py (vision_models/) are missing otherwise.
+lingbotvla = { path = ".upstream", editable = true }
+# The prebuilt wheel from the FlashAttention v2.8.3 release; setup_env.sh places it in .wheels/.
+flash-attn = { path = ".wheels/flash_attn-2.8.3+cu12torch2.8cxx11abiTRUE-cp312-cp312-linux_x86_64.whl" }

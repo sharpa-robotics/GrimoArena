@@ -1,0 +1,13 @@
+{
+  "track": "core",
+  "action_horizon": 32,
+  "video_stride": 4,
+  "image_height": 384,
+  "image_width": 320,
+  "color_jitter": 0.2,
+  "training": {
+    "online_video": true,
+    "train_only": true
+  },
+  "action_mode": "arm_hand_delta_torso_base_absolute"
+}

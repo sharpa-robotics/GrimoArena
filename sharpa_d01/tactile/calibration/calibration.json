@@ -1,0 +1,29 @@
+{
+  "schema": "sharpa.tactile-calibration.v2",
+  "source": "https://github.com/sharpa-robotics/sharpa-tactile-sensor-assets (W01)",
+  "license": "Apache-2.0, Copyright 2025 Sharpa Group",
+  "native_resolution": 240,
+  "point_scale_m": 0.001,
+  "flip_normals": true,
+  "coordinate_frame": "Sharpa elastomer link",
+  "sha256": {
+    "tactileSensor_map_TH_point.npy": "e14db6183c1061d13663a2609ec42049e3eff66136626dc6a5d59c512cec078c",
+    "tactileSensor_map_TH_normal.npy": "f58814ae897f8cf7dad94db8446668ddb2fc10eb6cde400237b8c029f6c6921a",
+    "tactileSensor_map_4F_point.npy": "bafcca4cb16857047861ec732d365de5a30df8c22daf677edf37b9ad1457454d",
+    "tactileSensor_map_4F_normal.npy": "ef355e4d85d14eed1bb804e4024c6d86c32a6357f9c678973521aa113f6e7ee0",
+    "tactileSensor_map_4F_clearance.npy": "5e47a66eb626af948ce0db3196ea803cdd0667ec06f746528a1daa3065f4b984",
+    "tactileSensor_map_TH_clearance.npy": "f3ff40bd0262732fcb30f66d5b7289d34351ab0597dffe278d34539664a392dc"
+  },
+  "clearance_unit": "metre",
+  "clearance_reference": {
+    "4F": {
+      "path": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml: wave_01/right_sharpa_wave/meshes/elastomer.STL",
+      "sha256": "1611f42070a8fb34226508417bb930af53bbe9e3b619113136b60cb0595ca4ed"
+    },
+    "TH": {
+      "path": "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml: wave_01/right_sharpa_wave/meshes/thumb_elastomer.STL",
+      "sha256": "8fb5b2036eda97fe4c2ce50ad8e021775185961c478c0d6f25f5a776588d9b14"
+    }
+  },
+  "clearance_model": "inward ray distance to reference STL convex hull; virtual skin, not force calibrated"
+}

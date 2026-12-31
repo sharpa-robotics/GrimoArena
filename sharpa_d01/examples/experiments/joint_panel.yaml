@@ -1,0 +1,31 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Interactive pose inspection: the robot starts at the teleoperation Home pose and follows joint targets
+# set through the joint panel's HTTP server. The panel evaluates task progress without auto-resetting on success.
+runs:
+  joint_panel:
+    environment:
+      type: sharpa_d01
+      robot_config: ""
+      scene_config: ""
+      start_at_home: true
+      terminate_on_task_result: false
+      enable_cameras: false
+      enable_tactile: false
+      tactile_config: ""
+      render:
+        backend: none
+    policy:
+      type: sharpa_d01_joint_panel
+      host: 127.0.0.1
+      port: 8791
+    environment_builder:
+      num_envs: 1
+      env_spacing: 10.0
+      solve_relations: true
+      presets: NEWTON
+    rollout_limit:
+      num_steps: 1000

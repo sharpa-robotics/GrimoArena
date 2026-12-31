@@ -1,0 +1,17 @@
+{
+  "abi": 1,
+  "version": "0.3.0",
+  "platform": "Linux-x86_64",
+  "cuda": {
+    "toolkit": "13.0",
+    "ptx_arch": "compute_75",
+    "runtime_dependency": "libcuda.so.1 (driver supporting PTX ISA 9.0)"
+  },
+  "files": {
+    "ha12.json": "0a1525638eea134fd04008440c499e25278474d0e660ea295a0a97b9ce018063",
+    "libsharpa_control_cpu.so": "a3173299f2c873ff22cc7d1b975235baa61b203657bb6c35ad959bbe4ba023dd",
+    "libsharpa_control_cuda.so": "feace10ebc1dd49dfcfa3e63812e10e8ce9ce17f7600f7363539ecd24eb0902e",
+    "bindings.py": "9b46f16c36b1152ba64a0482d90c9bf9ed8a2b353e3b32414bd80d52639bbd6b"
+  },
+  "binding": "d01"
+}

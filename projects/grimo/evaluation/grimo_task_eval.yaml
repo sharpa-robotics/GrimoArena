@@ -1,0 +1,29 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Evaluate a policy on a Grimo task with the task's own success condition (task.success in the scene JSON).
+# An episode succeeds once the condition holds for its hold time and times out after task.episode_length_s;
+# the report gives the success rate. The zero-action policy only exercises this pipeline and never succeeds;
+# replace it with the policy under test and raise num_episodes.
+runs:
+  T05_zero_action:
+    environment:
+      type: sharpa_d01
+      robot_config: ""  # Use the package's robot_config.json; override with a custom JSON path.
+      scene_config: ../scenes/T05_clear_cans_into_bin.json
+      enable_cameras: false
+      enable_tactile: false
+      tactile_config: ""  # Use the package's tactile_config.json; override with a custom JSON path.
+      render:
+        backend: none
+    policy:
+      type: zero_action
+    environment_builder:
+      num_envs: 1
+      env_spacing: 10.0
+      solve_relations: false
+      presets: NEWTON
+    rollout_limit:
+      num_episodes: 1

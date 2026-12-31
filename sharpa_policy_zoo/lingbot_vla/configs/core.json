@@ -1,0 +1,13 @@
+{
+  "track": "core",
+  "chunk_size": 50,
+  "norm_type": "meanstd",
+  "global_batch_size": 256,
+  "micro_batch_size": 16,
+  "max_steps": 40000,
+  "lr": 5e-05,
+  "save_steps": 10000,
+  "num_workers": 8,
+  "seed": 42,
+  "use_compile": true
+}

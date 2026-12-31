@@ -1,0 +1,27 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# GrimoArena demonstrations for TouchWAM post-training (sharpa_policy_zoo/touchwam/data.py):
+# unified D01 joint actions (arm + hand relative to the measured state, torso + base absolute),
+# 3 cameras on the 384x320 canvas, Sharpa gray tacmap at the native 30 Hz.
+# prepared_dir, stats_path and text_cache_dir are the run directory's prepared/, prepared/normalization_stats.json
+# and text_cache/ (sharpa_policy_zoo.touchwam.prepare); train.py sets them.
+type: d01_grimo_touchwam
+prepared_dir: ???
+stats_path: ???
+height: 384
+width: 320
+normalize_mode: quantile
+action_mode: arm_hand_delta_torso_base_absolute
+source_kind: robot
+expected_modalities: [video_action_tactile]
+unify_action: true
+unify_action_map: ["0-6", "10-31", "34-40", "44-65", "68-78"]
+unify_state_map: ["0-6", "10-31", "34-40", "44-65", "68-78"]
+# Smoke runs only: a task-balanced subset of this many sessions.
+max_episodes: null
+# Smoke runs only: train on these task ids (e.g. [T15, T21]); statistics and text cache stay the full split's.
+tasks: null
+seed: 42

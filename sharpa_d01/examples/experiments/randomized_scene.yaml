@@ -1,0 +1,28 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# This is a bounded joint-space demonstration, not a grasp/place success evaluation.
+runs:
+  randomized_motion:
+    environment:
+      type: sharpa_d01
+      # USD defaults to robot_config.json; SHARPA_D01_USD or robot_usd can override it.
+      robot_config: ""  # Use the package's robot_config.json; override with a custom JSON path.
+      scene_config: ../../../projects/grimo/scenes/T01_return_desk_stationery.json
+      enable_cameras: false
+      enable_tactile: false
+      tactile_config: ""  # Use the package's tactile_config.json; override with a custom JSON path.
+      render:
+        backend: none
+    policy:
+      type: sharpa_d01_whole_body_motion
+      hand_scale: 1.0
+    environment_builder:
+      num_envs: 2
+      env_spacing: 10.0
+      solve_relations: true
+      presets: NEWTON
+    rollout_limit:
+      num_steps: 100

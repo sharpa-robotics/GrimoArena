@@ -10,7 +10,11 @@
 [![Linux](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://releases.ubuntu.com/22.04/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-yellow.svg)](LICENSE.md)
 
-[Tutorial](https://sharpa-robotics.github.io/grimo-arena/tutorial.html)
+[Tutorial](https://sharpa-robotics.github.io/grimo-arena/tutorial.html) ·
+[Tasks](https://sharpa-robotics.github.io/grimo-arena/#tasks) ·
+[Leaderboard](https://sharpa-robotics.github.io/grimo-arena/leaderboard.html) ·
+[Dataset](https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena) ·
+[Checkpoints](https://huggingface.co/Sharpa-Robotics/GrimoArena-checkpoints)
 
 <img src="docs/images/grimo_arena_room.jpg" alt="The simulated home of GrimoArena, with the Sharpa Droid D01 shown at eleven tasks in one composite image" width="800">
 

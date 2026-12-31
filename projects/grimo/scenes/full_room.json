@@ -1,0 +1,486 @@
+{
+  "viewer": {"eye": [-0.6, -1.8, 2.4], "lookat": [0.6, 1.2, 0.7]},
+  "robot": {"t_E_B": [0.0, 0.0, 0.002], "q_E_B": [1.0, 0.0, 0.0, 0.0]},
+  "assets": [
+    {
+      "name": "low_collision_room",
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/room.usda",
+      "type": "background",
+      "t_E_O": [0, 0, 0],
+      "q_E_O": [1, 0, 0, 0],
+      "collision_approximation": "convexHull",
+      "viewer_source_usd": false,
+      "preserve_lights": true
+    },
+    {
+      "name": "spatula_source",
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/source/assets/wooden_spatula.usdz",
+      "type": "background",
+      "t_E_O": [1.45890917, -1.1880535, 0.914],
+      "q_E_O": [0.7071067812, 0.0, 0.0, -0.7071067812]
+    },
+    {
+      "name": "cabinet_middle",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "initial_joint_positions": {"HingeL": 0.0, "HingeR": 1.5707963267948966},
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_middle"
+    },
+    {
+      "name": "cabinet_left",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_left"
+    },
+    {
+      "name": "cabinet_right",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_right"
+    },
+    {
+      "name": "mini_fridge",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "mini_fridge"
+    },
+    {
+      "name": "counter_blue_bowl",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_blue_bowl"
+    },
+    {
+      "name": "counter_white_bowl",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_white_bowl"
+    },
+    {
+      "name": "counter_pink_plate",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_pink_plate"
+    },
+    {
+      "name": "rack_blue_plate",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "rack_blue_plate"
+    },
+    {
+      "name": "hanger_1",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanger_1"
+    },
+    {
+      "name": "hanger_2",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanger_2"
+    },
+    {
+      "name": "serving_tray",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "serving_tray"
+    },
+    {
+      "name": "hanging_frying_pan",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanging_frying_pan"
+    },
+    {
+      "name": "pink_cup",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "pink_cup"
+    },
+    {
+      "name": "blue_cup",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "blue_cup"
+    },
+    {
+      "name": "tree_red_mug",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tree_red_mug"
+    },
+    {
+      "name": "tree_white_mug",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tree_white_mug"
+    },
+    {
+      "name": "tray_white_mug",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tray_white_mug"
+    },
+    {
+      "name": "shelf_storage_box",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "shelf_storage_box"
+    },
+    {
+      "name": "shelf_storage_box_lid",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "shelf_storage_box_lid"
+    },
+    {
+      "name": "dish_rack",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/dish_rack/Asset"
+    },
+    {
+      "name": "kettle_lid",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle_lid/Asset",
+      "enabled": false,
+      "visible_in_replay": false
+    },
+    {
+      "name": "kettle",
+      "type": "articulation",
+      "initial_joint_positions": {"switch_hinge": 0.0},
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle/Asset",
+      "t_E_O": [1.760620475, -0.200464621, 0.871813178],
+      "q_E_O": [0.975470662, 0.0, 0.0, 0.220129535]
+    },
+    {
+      "name": "kettle_power_base",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle_power_base/Asset",
+      "t_E_O": [1.764222503, -0.202820316, 0.853013217],
+      "q_E_O": [0.975470662, 0, 0, 0.220129535]
+    },
+    {
+      "name": "floor_storage_box",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "floor_storage_box"
+    },
+    {
+      "name": "floor_storage_box_lid",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "floor_storage_box_lid"
+    },
+    {
+      "name": "bedside_table",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "initial_joint_positions": {"bedside_drawer": 0.16},
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/bedside_table/Asset"
+    },
+    {
+      "name": "lamp_stand",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "lamp_stand"
+    },
+    {
+      "name": "light_bulb",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "light_bulb"
+    },
+    {
+      "name": "bedside_metal_box",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "bedside_metal_box"
+    },
+    {
+      "name": "scissors",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "initial_joint_positions": {"scissors_hinge": 0.0},
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/scissors/Asset"
+    },
+    {
+      "name": "kitchen_tongs",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "initial_joint_positions": {"hinge": 0.0},
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kitchen_tongs/Asset"
+    },
+    {
+      "name": "marker_1",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_1/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "marker_2",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_2/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "glue_stick",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/glue_stick/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "pen_holder_1",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pen_holder_1/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "pen_holder_2",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/pen_holder_2",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "marker_4",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_4/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "spice_bottle_1_1",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_1_1/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "spice_bottle_1_2",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_1_2/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "spice_bottle_1_3",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_1_3/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "blue_plate",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_plate/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "blue_fork",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_fork/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "pink_fork",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pink_fork/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "pink_knife",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pink_knife/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "blue_knife",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_knife/Asset",
+      "collision_approximation": "convexHull"
+    },
+    {
+      "name": "desk_book",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_book/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "red_drink_can",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/red_drink_can/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "silver_drink_can",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/silver_drink_can/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "apple",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/apple/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "desk_adapter",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_adapter/Asset",
+      "collision_approximation": "convexHull",
+      "type": "rigid"
+    },
+    {
+      "name": "power_strip",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/power_strip/Asset"
+    },
+    {
+      "name": "bulb_storage_box",
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/source/assets/bulb_storage_box.usdz",
+      "type": "rigid",
+      "t_E_O": [-1.788, 5.6, 0.753],
+      "q_E_O": [0.7071067812, 0, 0, 0.7071067812]
+    },
+    {
+      "name": "pepper_mill_cap",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pepper_mill_cap/Asset",
+      "enabled": false,
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": false,
+      "t_E_O": [1.440000032, -0.869999881, 1.053220294],
+      "q_E_O": [0.7071067812, 0.0, 0.0, 0.7071067812]
+    },
+    {
+      "name": "pan_toast",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pan_toast/Asset"
+    },
+    {
+      "name": "pepper_mill",
+      "type": "articulation",
+      "t_E_O": [1.7365, -0.9565, 0.9512],
+      "q_E_O": [0.7071037149, -0.0020121113, -0.0021503829, 0.7071037149],
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/source/assets/pepper_mill_assembly.usdz",
+      "initial_joint_positions": {"CapRotation": 0.0}
+    },
+    {
+      "name": "room_pepper_mill",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pepper_mill/Asset",
+      "enabled": false,
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": false,
+      "t_E_O": [1.440000022, -0.869981642, 0.850745083],
+      "q_E_O": [0.7071067812, 0.0, 0.0, 0.7071067812]
+    },
+    {
+      "name": "fried_egg",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/fried_egg/Asset"
+    },
+    {
+      "name": "wooden_spatula",
+      "parent_id": "spatula_source",
+      "prim_path": "GSAlignment/Source",
+      "type": "rigid"
+    },
+    {
+      "name": "dustpan",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/dustpan"
+    },
+    {
+      "name": "desk_brush",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_brush/Asset"
+    },
+    {
+      "name": "paper_ball_1",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/paper_ball_1/Asset",
+      "scale": [0.67515, 0.67515, 0.67515]
+    },
+    {
+      "name": "paper_ball_2",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/paper_ball_2/Asset",
+      "scale": [0.760095, 0.760095, 0.760095]
+    },
+    {
+      "name": "paper_ball_3",
+      "type": "rigid",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/paper_ball_3/Asset",
+      "scale": [0.851745, 0.851745, 0.851745]
+    },
+    {
+      "name": "office_chair",
+      "type": "articulation",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/office_chair/Asset"
+    }
+  ],
+  "light": {"enabled": true, "intensity": 1500, "color": [0.75, 0.75, 0.75]}
+}

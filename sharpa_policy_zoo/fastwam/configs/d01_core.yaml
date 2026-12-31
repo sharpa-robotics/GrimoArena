@@ -1,0 +1,66 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Offline composition overlay. max_steps/epochs are starting recipes, not an approved budget.
+track: core
+batch_size: 1
+num_workers: 0
+learning_rate: 1.0e-4
+num_epochs: 5
+max_steps: null
+weight_decay: 0.01
+gradient_accumulation_steps: 1
+seed: 42
+resume: null
+model:
+  load_text_encoder: false
+  redirect_common_files: false
+  compile_training_denoise: false
+  mot_checkpoint_mixed_attn: false
+  action_dit_pretrained_path: ${paths.action_backbone}
+data:
+  train:
+    _target_: sharpa_policy_zoo.fastwam.torch_data.D01Dataset
+    track: ${track}
+    manifest_path: ${paths.manifest}
+    split: train
+    data_root: ${paths.data_root}
+    pretrained_norm_stats: ${paths.norm_stats}
+    horizon: 32
+    video_stride: 4
+    full_chunks_only: false
+    text_mode: cache
+    text_embedding_cache_dir: ${paths.text_cache}
+    context_len: 128
+    processor:
+      action_output_dim: 66
+      proprio_output_dim: 66
+  val:
+    _target_: sharpa_policy_zoo.fastwam.torch_data.D01Dataset
+    track: ${track}
+    manifest_path: ${paths.manifest}
+    split: val
+    data_root: ${paths.data_root}
+    pretrained_norm_stats: ${paths.norm_stats}
+    horizon: 32
+    video_stride: 4
+    full_chunks_only: false
+    text_mode: cache
+    text_embedding_cache_dir: ${paths.text_cache}
+    context_len: 128
+    processor:
+      action_output_dim: 66
+      proprio_output_dim: 66
+paths:
+  manifest: /REQUIRED/manifest.json
+  data_root: /REQUIRED/D01
+  norm_stats: /REQUIRED/norm_stats.json
+  text_cache: /REQUIRED/text_cache
+  action_backbone: /REQUIRED/ActionDiT_linear_interp_Wan22_alphascale_1024hdim.pt
+  weights_root: /REQUIRED/pretrained
+output_dir: /REQUIRED/run/train
+wandb:
+  enabled: false
+  mode: offline

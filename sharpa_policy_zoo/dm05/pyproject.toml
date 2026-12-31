@@ -1,0 +1,34 @@
+# Isolated environment for training and serving DM0.5 (OpenDM) on the D01 benchmark.
+# Run from the repository root with PYTHONPATH=. so that sharpa_policy_protocol and
+# sharpa_policy_zoo are importable; see sharpa_policy_zoo/README.md.
+
+[project]
+name = "sharpa-policy-zoo-dm05"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "opendm",
+    # Same CUDA 12.8 wheels as the XPolicyLab OpenDM adapter; listed here so the index below applies to them.
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+    "h5py>=3.8",
+    "msgpack>=1.0",
+    "websockets>=14.0",
+    "pillow>=10.0",
+    # `hf download Dexmal/DM05` fetches the pretrained weights.
+    "huggingface_hub[cli]>=0.30",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# The OpenDM commit validated by the XPolicyLab OpenDM adapter; it pins torch 2.11 and transformers 5.3.
+opendm = { git = "https://github.com/dexmal/opendm", rev = "fbab441b63c789e5c37f7293e61fea9ed356c6c5" }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

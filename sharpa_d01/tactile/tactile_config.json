@@ -1,0 +1,193 @@
+{
+  "frequency_hz": 30.0,
+  "force_clip_n": 48.0,
+  "resolution_step": 4,
+  "max_distance_m": 0.015,
+  "alignment_span_m": 0.03,
+  "calibration_directory": "calibration",
+  "target_shape_expr": "{ENV_REGEX_NS}/(?!Robot(?:/|$)).*",
+  "sites": {
+    "left_thumb": {
+      "parent_body": "left_thumb_DP",
+      "frame_id": "left_thumb_elastomer",
+      "map_kind": "TH",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.5,
+        -0.5,
+        0.5000000000000018,
+        0.49999999999999817
+      ]
+    },
+    "left_index": {
+      "parent_body": "left_index_DP",
+      "frame_id": "left_index_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.5,
+        -0.5,
+        0.5000000000000018,
+        0.49999999999999817
+      ]
+    },
+    "left_middle": {
+      "parent_body": "left_middle_DP",
+      "frame_id": "left_middle_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.5,
+        -0.5,
+        0.5000000000000018,
+        0.49999999999999817
+      ]
+    },
+    "left_ring": {
+      "parent_body": "left_ring_DP",
+      "frame_id": "left_ring_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516,
+        0.4999981633974483
+      ]
+    },
+    "left_pinky": {
+      "parent_body": "left_pinky_DP",
+      "frame_id": "left_pinky_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.5,
+        -0.5,
+        0.5000000000000018,
+        0.49999999999999817
+      ]
+    },
+    "right_thumb": {
+      "parent_body": "right_thumb_DP",
+      "frame_id": "right_thumb_elastomer",
+      "map_kind": "TH",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516,
+        0.4999981633974483
+      ]
+    },
+    "right_index": {
+      "parent_body": "right_index_DP",
+      "frame_id": "right_index_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516,
+        0.4999981633974483
+      ]
+    },
+    "right_middle": {
+      "parent_body": "right_middle_DP",
+      "frame_id": "right_middle_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.5,
+        -0.5,
+        0.5000000000000018,
+        0.49999999999999817
+      ]
+    },
+    "right_ring": {
+      "parent_body": "right_ring_DP",
+      "frame_id": "right_ring_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516,
+        0.4999981633974483
+      ]
+    },
+    "right_pinky": {
+      "parent_body": "right_pinky_DP",
+      "frame_id": "right_pinky_elastomer",
+      "map_kind": "4F",
+      "t_DP_S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_DP_S": [
+        0.49999999999662686,
+        -0.49999999999662686,
+        0.5000018366025516,
+        0.4999981633974483
+      ]
+    }
+  },
+  "calibrated_profiles": {
+    "4F": {
+      "normal_gain": 0.28613295159915864,
+      "plate_projection": {
+        "patch_gain": 0.28296704773616904,
+        "geometry_gain": 0.22380003196500634
+      }
+    },
+    "TH": {
+      "normal_gain": 0.23006331162560836,
+      "plate_projection": {
+        "patch_gain": 0.2731124539884988,
+        "geometry_gain": 0.2531686635514337
+      }
+    }
+  },
+  "compliance": {
+    "sites": [],
+    "stiffness_n_m": 1000.0,
+    "damping_ns_m": 10.0,
+    "target_force_space": false
+  }
+}

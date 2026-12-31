@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/yuantianyuan01/FastWAM.git",
+  "commit": "7faa71108368fbb3b6885649f112af607427a2d4",
+  "license": "MIT; third-party components retain their own licenses",
+  "source_hashes": {
+    "configs/model/fastwam.yaml": "0c9378106366d35f99ea3a82ef30afdfbab9a1d330af3e6de6c94c4490d24868",
+    "configs/data/robotwin.yaml": "f1ba509fac21fc59d5a210d6f68bcf94640729ce00dce695b7ca6df24c7b5aa7",
+    "configs/task/robotwin_uncond_3cam_384_1e-4.yaml": "2f78a207415b452b05e0238f3e00eb9942d7960413076b5b3cdcf1ce09caef9f",
+    "src/fastwam/models/wan22/fastwam.py": "154c339efd33fae119fe902d6efb91cde7475e3cfd0e7b50e606278c1c3eac09",
+    "src/fastwam/models/wan22/action_dit.py": "631fdf598fbe06a95a41c1a27acd9de16f2187f3a2009e10690197527d18283b",
+    "src/fastwam/trainer.py": "71a0c1e82cedc89f7abb3dc9fd30e41270af729901edcd527d0f21c88af860d5",
+    "src/fastwam/runtime.py": "230a814b7a42a3f74145513f5775a3c6cd56ffa244635c536b3d1f384c5f82d0",
+    "LICENSE": "8379dddfbbb1154ad9cc57f008f1f8d4a8d26c3de99bd6b36aa4d8067888aa92",
+    "pyproject.toml": "161e4be4e5a0c3f9888aa7b8b8416c45441eabf0aed4374ac193a08de02c043a"
+  }
+}

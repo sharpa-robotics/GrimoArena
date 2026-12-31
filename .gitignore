@@ -1,0 +1,124 @@
+**/build
+
+
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+# Note that .so files are not ignored since the repo contains symlinks to such files
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# IDE stuff
+*.vscode
+*.*~
+TAGS
+
+# macOS Finder metadata
+.DS_Store
+
+# Build files
+*build
+*install
+
+# Python
+*.pyc
+**/*.egg-info
+**/__pycache__
+**/.hypothesis/*
+
+# Documentation
+*docs/_build
+*docs/doxyoutput
+*docs/api
+
+# Logs
+*logs/
+
+# outputs
+*outputs/
+
+# Training images
+*training_images/
+
+# Self Training logs and outputs
+*self_supervision_logs/
+*self_supervision_outputs/
+
+# Models
+*models/
+
+# Agent generated environments
+*isaaclab_arena_environments/agent_generated/
+
+# Local planning files
+/CONTEXT.md
+/CONTEXT-MAP.md
+
+# Datasets
+*datasets/
+
+# Training logs and outputs
+*wandb/
+
+# Ignore plots
+isaaclab_arena/tests/**.png
+# Images written by tests when their SAVE_IMAGES debugging flag is turned on
+isaaclab_arena/tests/output/
+
+# Ignore core dumps produced by debugpy
+core
+core.*
+# Policy track configs share the name
+!sharpa_policy_zoo/*/configs/core.json
+
+# venvs
+**venv_docs/
+
+# Development and cache folders
+/__*
+
+# uv venv (Arena native install)
+.venv*/
+
+# Local D01 datasets, recordings and runtime logs
+/sharpa_d01/data/
+/recordings/
+/sharpa_log/
+
+# Local benchmark reports
+/report/
+
+# Versioned D01 control SDK binary delivery.
+!sharpa_d01/control/native_sdk/*.so
+
+# Upstream checkouts of the RAX and ASPIRE environment
+/sharpa_bench/agents/.upstream/
+
+# Kit UI layout written at runtime
+/imgui.ini

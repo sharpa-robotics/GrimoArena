@@ -1,0 +1,1294 @@
+{
+  "viewer": {
+    "eye": [
+      -0.789,
+      -3.879,
+      1.85
+    ],
+    "lookat": [
+      1.061,
+      -1.979,
+      0.9
+    ]
+  },
+  "robot": {
+    "t_E_B": [
+      0.561,
+      -1.979,
+      0.002
+    ],
+    "q_E_B": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "assets": [
+    {
+      "name": "low_collision_room",
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/room.usda",
+      "type": "background",
+      "t_E_O": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_E_O": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collision_approximation": "convexHull",
+      "viewer_source_usd": false,
+      "preserve_lights": true,
+      "visible_in_replay": true
+    },
+    {
+      "name": "cabinet_middle",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "initial_joint_positions": {
+        "HingeL": 0.0,
+        "HingeR": 0.0
+      },
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_middle",
+      "visible_in_replay": true
+    },
+    {
+      "name": "cabinet_left",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_left",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "cabinet_right",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_right",
+      "initial_joint_positions": {
+        "HingeL": 0.0,
+        "HingeR": 0.0
+      },
+      "enabled": true,
+      "visible_in_replay": true
+    },
+    {
+      "name": "mini_fridge",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "mini_fridge",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "counter_blue_bowl",
+      "type": "rigid",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_blue_bowl",
+      "t_E_O": [
+        1.471,
+        -1.871,
+        0.502315399
+      ],
+      "q_E_O": [
+        0.7083199078,
+        0.0056933118,
+        -0.0005833515,
+        0.7058683688
+      ],
+      "enabled": true,
+      "visible_in_replay": true
+    },
+    {
+      "name": "counter_white_bowl",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_white_bowl",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "counter_pink_plate",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_pink_plate",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rack_blue_plate",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "rack_blue_plate",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "hanger_1",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanger_1",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "hanger_2",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanger_2",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "serving_tray",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "serving_tray",
+      "visible_in_replay": true
+    },
+    {
+      "name": "hanging_frying_pan",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanging_frying_pan",
+      "t_E_O": [
+        1.524,
+        -1.348,
+        0.9125
+      ],
+      "q_E_O": [
+        -0.0174524064,
+        0.0,
+        0.0,
+        0.9998476952
+      ],
+      "visible_in_replay": true
+    },
+    {
+      "name": "pink_cup",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "pink_cup",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_cup",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "blue_cup",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "tree_red_mug",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tree_red_mug",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "tree_white_mug",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tree_white_mug",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "tray_white_mug",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tray_white_mug",
+      "t_E_O": [
+        1.541,
+        -2.529,
+        0.8569
+      ],
+      "q_E_O": [
+        0.8078162588,
+        6.71149e-05,
+        -7.3059e-06,
+        0.5894343793
+      ],
+      "visible_in_replay": true
+    },
+    {
+      "name": "shelf_storage_box",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "shelf_storage_box",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "shelf_storage_box_lid",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "shelf_storage_box_lid",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "dish_rack",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/dish_rack/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "kettle",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "kettle_power_base",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle_power_base/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "kettle_lid",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle_lid/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "floor_storage_box",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "floor_storage_box",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "floor_storage_box_lid",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "floor_storage_box_lid",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "bedside_table",
+      "type": "articulation",
+      "collision_approximation": "convexHull",
+      "initial_joint_positions": {
+        "bedside_drawer": 0.16
+      },
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/bedside_table/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "lamp_stand",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "lamp_stand",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "light_bulb",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "light_bulb",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "bedside_metal_box",
+      "type": "static",
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "bedside_metal_box",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "desk",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "wood_bookcase_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/wood_bookcase_1/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "wood_bookcase_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/wood_bookcase_2/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "desk_book",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_book/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_plate",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_plate/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pink_plate",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pink_plate/Asset",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pen_holder_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pen_holder_1/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "marker_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_1/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "marker_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_2/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "marker_3",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_3/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "marker_4",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/marker_4/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "glue_stick",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/glue_stick/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "spice_bottle_1_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_1_1/Asset",
+      "visible_in_replay": true
+    },
+    {
+      "name": "spice_bottle_2_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_2_1/Asset",
+      "visible_in_replay": true
+    },
+    {
+      "name": "spice_bottle_1_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_1_2/Asset",
+      "visible_in_replay": true
+    },
+    {
+      "name": "spice_bottle_2_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_2_2/Asset",
+      "visible_in_replay": true
+    },
+    {
+      "name": "spice_bottle_1_3",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_1_3/Asset",
+      "enabled": false,
+      "visible_in_replay": false
+    },
+    {
+      "name": "spice_bottle_2_3",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_bottle_2_3/Asset",
+      "visible_in_replay": true
+    },
+    {
+      "name": "spice_rack",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/spice_rack/Asset",
+      "visible_in_replay": true
+    },
+    {
+      "name": "dining_table",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/dining_table/Asset",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_placemat",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_placemat/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_fork",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_fork/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pink_fork",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pink_fork/Asset",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_knife",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_knife/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pink_knife",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pink_knife/Asset",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rack_spoon_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/rack_spoon_1/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rack_spoon_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/rack_spoon_2/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rack_spoon_3",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/rack_spoon_3/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rack_spoon_4",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/rack_spoon_4/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rack_spoon_5",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/rack_spoon_5/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "coffee_table",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/coffee_table/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "waste_bin",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/waste_bin/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "red_drink_can",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/red_drink_can/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "silver_drink_can",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/silver_drink_can/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "mug_tree_stand",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/mug_tree_stand/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "white_shelf",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/white_shelf/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "white_wardrobe",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/white_wardrobe/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "rolling_pin",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/rolling_pin/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pan_toast",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pan_toast/Asset",
+      "enabled": false,
+      "visible_in_replay": false
+    },
+    {
+      "name": "pepper_mill",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pepper_mill/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pepper_mill_cap",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/pepper_mill_cap/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "kitchen_tongs",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kitchen_tongs/Asset",
+      "enabled": false,
+      "visible_in_replay": false
+    },
+    {
+      "name": "fried_egg",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/fried_egg/Asset",
+      "t_E_O": [
+        1.486,
+        -1.721,
+        0.8545
+      ],
+      "q_E_O": [
+        0.9756839801,
+        -0.0038842582,
+        -0.0046348842,
+        -0.2190986111
+      ],
+      "visible_in_replay": true
+    },
+    {
+      "name": "apple",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/apple/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "desk_brush",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_brush/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "paper_ball_1",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/paper_ball_1/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "paper_ball_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/paper_ball_2/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "paper_ball_3",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/paper_ball_3/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "scissors",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/scissors/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "desk_adapter",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_adapter/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "power_strip",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/power_strip/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "desk_phone",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/desk_phone/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "office_chair",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/office_chair/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "red_chair",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/red_chair/Asset",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_chair",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_chair/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "sofa",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/sofa/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "bed_frame",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/bed_frame/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "mattress",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/mattress/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "bed_pillow",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/bed_pillow/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "blue_coaster",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/blue_coaster/Asset",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "round_rug",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/round_rug/Asset",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_01",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_01",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_02",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_02",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_03",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_03",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_04",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_04",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_05",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_05",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_06",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_06",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_1_07",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_1_07",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_01",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_01",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_02",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_02",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_03",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_03",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_04",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_04",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_05",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_05",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_06",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_06",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_07",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_07",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_08",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_08",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_09",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_09",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_10",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_10",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_11",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_11",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_12",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_12",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_13",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_13",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_14",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_14",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "book_2_15",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/book_2_15",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "cooktop",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/cooktop",
+      "visible_in_replay": true
+    },
+    {
+      "name": "desk_eraser",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/desk_eraser",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "dustpan",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/dustpan",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "frying_pan",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/frying_pan",
+      "visible_in_replay": true
+    },
+    {
+      "name": "living_bin",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/living_bin",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pen_holder_2",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/pen_holder_2",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pink_coaster",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/pink_coaster",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "pink_placemat",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/pink_placemat",
+      "visible": false,
+      "collision_enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "shelf_tray",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/shelf_tray",
+      "enabled": false,
+      "visible_in_replay": true
+    },
+    {
+      "name": "utensil_stand",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/utensil_stand",
+      "visible_in_replay": true
+    }
+  ],
+  "light": {
+    "enabled": true,
+    "intensity": 1500,
+    "color": [
+      0.75,
+      0.75,
+      0.75
+    ]
+  },
+  "task": {
+    "id": "T08",
+    "name": "Open the cabinet and take the bowl",
+    "instruction": "Open the lower cabinet, move the bowl from its first shelf onto the table, and close the door.",
+    "episode_length_s": 120.0,
+    "success": {
+      "milestones": [
+        {
+          "name": "door_opened",
+          "hold_s": 0.2,
+          "all_of": [
+            {
+              "any_of": [
+                {
+                  "predicate": "is_away_from_rest_openness",
+                  "asset_cfg": {
+                    "name": "cabinet_right",
+                    "joint_names": [
+                      "HingeL"
+                    ]
+                  },
+                  "rest_openness": 0.0,
+                  "min_openness_change": 0.3
+                },
+                {
+                  "predicate": "is_away_from_rest_openness",
+                  "asset_cfg": {
+                    "name": "cabinet_right",
+                    "joint_names": [
+                      "HingeR"
+                    ]
+                  },
+                  "rest_openness": 0.0,
+                  "min_openness_change": 0.3
+                }
+              ]
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "bowl_lifted",
+          "hold_s": 0.2,
+          "all_of": [
+            {
+              "predicate": "depth_in_range",
+              "subject_name": "counter_blue_bowl",
+              "receiver_name": "cabinet_right",
+              "target_offset_xyz": [
+                0,
+                0,
+                0
+              ],
+              "depth_min": 0.55,
+              "depth_max": null
+            }
+          ],
+          "required": false
+        },
+        {
+          "name": "bowl_on_counter",
+          "hold_s": 0.2,
+          "all_of": [
+            {
+              "predicate": "point_in_box",
+              "subject_name": "counter_blue_bowl",
+              "receiver_name": "cabinet_right",
+              "min_xyz": [
+                -1.83,
+                -0.3,
+                0.845
+              ],
+              "max_xyz": [
+                0.6,
+                0.3,
+                0.875
+              ]
+            },
+            {
+              "predicate": "tilt_axis_aligned",
+              "subject_name": "counter_blue_bowl",
+              "receiver_name": "cabinet_right",
+              "max_tilt_rad": 0.2618
+            }
+          ],
+          "required": false
+        }
+      ],
+      "hold_s": 1.0,
+      "settled": [
+        "counter_blue_bowl"
+      ],
+      "all_of": [
+        {
+          "predicate": "point_in_box",
+          "subject_name": "counter_blue_bowl",
+          "receiver_name": "cabinet_right",
+          "min_xyz": [
+            -1.83,
+            -0.3,
+            0.845
+          ],
+          "max_xyz": [
+            0.6,
+            0.3,
+            0.875
+          ]
+        },
+        {
+          "predicate": "tilt_axis_aligned",
+          "subject_name": "counter_blue_bowl",
+          "receiver_name": "cabinet_right",
+          "max_tilt_rad": 0.2618
+        },
+        {
+          "not": {
+            "predicate": "is_away_from_rest_openness",
+            "asset_cfg": {
+              "name": "cabinet_right",
+              "joint_names": [
+                "HingeL"
+              ]
+            },
+            "rest_openness": 0.0,
+            "min_openness_change": 0.03
+          }
+        },
+        {
+          "not": {
+            "predicate": "is_away_from_rest_openness",
+            "asset_cfg": {
+              "name": "cabinet_right",
+              "joint_names": [
+                "HingeR"
+              ]
+            },
+            "rest_openness": 0.0,
+            "min_openness_change": 0.03
+          }
+        }
+      ]
+    }
+  },
+  "randomization": {
+    "enabled": true,
+    "seed": 42,
+    "placement_mode": "uniform",
+    "placement": {
+      "robot": {
+        "enabled": true,
+        "offset_x_m": [
+          -0.1,
+          0.0
+        ],
+        "offset_y_m": [
+          -0.1,
+          0.1
+        ],
+        "yaw_offset_deg": [
+          -10.0,
+          10.0
+        ]
+      },
+      "counter_blue_bowl": {
+        "enabled": true,
+        "offset_x_m": [
+          -0.04,
+          0.08
+        ],
+        "offset_y_m": [
+          -0.09,
+          0.09
+        ],
+        "yaw_offset_deg": [
+          -180.0,
+          180.0
+        ]
+      }
+    },
+    "pose_groups": {}
+  }
+}

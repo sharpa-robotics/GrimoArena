@@ -1,0 +1,115 @@
+{
+  "cmd_control_interval_ms": 5,
+  "cmd_timeout_ms": 100,
+  "control_param": {
+    "chassis_command_mode": "kinematic",
+    "motion": {
+      "velocity_limiter": {
+        "enabled": true,
+        "max_accel_mps2": 0.2,
+        "max_alpha_rps2": 0.5
+      }
+    },
+    "kinematics": {
+      "hold_steer_on_zero_cmd": true,
+      "steer_wheel_sync": {
+        "enabled": true,
+        "mode": "uniform",
+        "align_tolerance_deg": 45.0,
+        "decay_cos_power": 1.0,
+        "decay_linear_power": 3.0,
+        "decay_gaussian_sigma_deg": 40.0,
+        "gate_down_rate_per_s": 2.5,
+        "gate_up_rate_per_s": 2.5,
+        "gate_free_deg": 45.0,
+        "gate_zero_deg": 110.0
+      },
+      "steer_lock_speed_mps": 0.01,
+      "steer_flip_pos_deg": 135.0,
+      "steer_flip_neg_deg": -135.0,
+      "steer_hard_limit_deg": 160.0,
+      "steer_recenter_speed_mps": 0.05,
+      "steer_sync_rate_deg_per_s": 300.0,
+      "flip_cmd_speed_filter": {
+        "enabled": false,
+        "zone_half_width_deg": 30.0,
+        "decay_cos_power": 0.0,
+        "decay_linear_power": 0.0,
+        "decay_gaussian_sigma_deg": 15.0
+      }
+    },
+    "actuators": {
+      "steer": {
+        "strategy": "closed_loop_position"
+      },
+      "wheel": {
+        "strategy": "closed_loop_speed",
+        "closed_loop_speed": {
+          "wheel_speed_limit_rad_s": 20.9439510239
+        }
+      }
+    }
+  },
+  "steer_motors": [
+    {
+      "motor_id": 1,
+      "limit_neg_deg": -180,
+      "limit_pos_deg": 180
+    },
+    {
+      "motor_id": 2,
+      "limit_neg_deg": -180,
+      "limit_pos_deg": 180
+    },
+    {
+      "motor_id": 3,
+      "limit_neg_deg": -180,
+      "limit_pos_deg": 180
+    },
+    {
+      "motor_id": 4,
+      "limit_neg_deg": -180,
+      "limit_pos_deg": 180
+    }
+  ],
+  "wheel_motors": [
+    {
+      "motor_id": 5,
+      "max_speed_rad_s": 31.4159265359
+    },
+    {
+      "motor_id": 6,
+      "max_speed_rad_s": 31.4159265359
+    },
+    {
+      "motor_id": 7,
+      "max_speed_rad_s": 31.4159265359
+    },
+    {
+      "motor_id": 8,
+      "max_speed_rad_s": 31.4159265359
+    }
+  ],
+  "wheel_mappings": [
+    {
+      "steer_motor_id": 1,
+      "steer_offset": 0,
+      "steer_invert": false
+    },
+    {
+      "steer_motor_id": 2,
+      "steer_offset": 0,
+      "steer_invert": false
+    },
+    {
+      "steer_motor_id": 3,
+      "steer_offset": 0,
+      "steer_invert": false
+    },
+    {
+      "steer_motor_id": 4,
+      "steer_offset": 0,
+      "steer_invert": false
+    }
+  ]
+}

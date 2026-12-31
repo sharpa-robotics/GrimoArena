@@ -1,0 +1,9 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+interface:
+  display_name: "train-d01-policy"
+  short_description: "Train a D01 benchmark policy with sharpa_bench.launch, start its policy server and check it offline against recorded sessions"
+  default_prompt: "Use $train-d01-policy to train pi0 on the core track with the given manifest. Do the smoke run first, then the full training. After training, start the policy server and run the offline evaluation on the validation sessions, or on the training sessions if the manifest has no validation sessions."

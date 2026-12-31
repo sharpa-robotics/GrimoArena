@@ -1,0 +1,35 @@
+[project]
+name = "sharpa-policy-zoo-internw0-delta"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # Upstream pins (pyproject.toml of Sage-PhysicalAI/InternW0-Delta at 813b1d2; its README asks for Python 3.11) plus its train/logging extras.
+    "internw0-delta[train,logging]",
+    "torch==2.10.0+cu128",
+    "torchvision==0.25.0+cu128",
+    # DeepSpeed adds this runtime dependency when its wheel is built with CUDA.
+    "nvidia-ml-py",
+    # DeepSpeed imports torch.utils.cpp_extension, which needs setuptools; torch does not require it on Python 3.11.
+    "setuptools",
+    # Benchmark data reader and policy protocol.
+    "h5py==3.16.0",
+    "msgpack==1.2.4",
+    "websockets==17.4",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+internw0-delta = { path = ".upstream", editable = true }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.extra-build-dependencies]
+deepspeed = ["torch==2.10.0+cu128"]

@@ -1,0 +1,31 @@
+# Run the policy from the Arena root with PYTHONPATH=.
+[project]
+name = "sharpa-policy-zoo-openwam"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "openwam",
+    # DeepSpeed adds this runtime dependency when its wheel is built with CUDA.
+    "nvidia-ml-py",
+    "torch==2.7.1+cu128",
+    "torchvision==0.22.1+cu128",
+    "torchaudio==2.7.1+cu128",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+openwam = { path = ".upstream", editable = true }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.extra-build-dependencies]
+deepspeed = ["torch==2.7.1+cu128"]

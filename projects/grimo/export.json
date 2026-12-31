@@ -1,0 +1,10 @@
+{
+  "camera_fps": 30.0,
+  "head_image_size": [640, 480],
+  "wrist_image_size": [480, 480],
+  "render": {
+    "max_bounces": 4,
+    "dlss_mode": "quality",
+    "passes": 4
+  }
+}

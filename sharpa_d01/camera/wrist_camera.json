@@ -1,0 +1,89 @@
+{
+  "note": "This configuration was tuned by hand.",
+  "image_size": [
+    480,
+    480
+  ],
+  "calibration_image_size": [
+    1632,
+    1632
+  ],
+  "clipping_range_m": [
+    0.002,
+    20.0
+  ],
+  "left": {
+    "parent_prim_path": "{ENV_REGEX_NS}/Robot/Geometry/north/lower_body_link_1/lower_body_link_2/lower_body_link_3/lower_body_link_4/lower_body_link_5/left_arm_link_1/left_arm_link_2/left_arm_link_3/left_arm_link_4/left_arm_link_5/left_arm_link_6/left_arm_link_7",
+    "translation_m": [
+      0.061278085,
+      -0.025992038,
+      0.036581768
+    ],
+    "quaternion_xyzw": [
+      -0.39228659620183337,
+      0.4377135034147913,
+      -0.3273330201426418,
+      0.7398453955341115
+    ],
+    "camera_matrix": [
+      [
+        467.81112473205775,
+        0.0,
+        807.4933107561325
+      ],
+      [
+        0.0,
+        468.13973705798674,
+        806.4550337901175
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion_coefficients": [
+      0.04722004550454017,
+      -0.012927560011860038,
+      -0.0030038516221804405,
+      4.614399518138892e-05
+    ]
+  },
+  "right": {
+    "parent_prim_path": "{ENV_REGEX_NS}/Robot/Geometry/north/lower_body_link_1/lower_body_link_2/lower_body_link_3/lower_body_link_4/lower_body_link_5/right_arm_link_1/right_arm_link_2/right_arm_link_3/right_arm_link_4/right_arm_link_5/right_arm_link_6/right_arm_link_7",
+    "translation_m": [
+      0.061278085,
+      -0.025992038,
+      -0.036581768
+    ],
+    "quaternion_xyzw": [
+      0.3273346279519081,
+      0.7398468364782478,
+      0.3922838785953043,
+      0.4377123010505183
+    ],
+    "camera_matrix": [
+      [
+        467.00127297506464,
+        0.0,
+        814.6299794328557
+      ],
+      [
+        0.0,
+        466.8237351708438,
+        817.2093259199058
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "distortion_coefficients": [
+      0.04722004550454017,
+      -0.012927560011860038,
+      -0.0030038516221804405,
+      4.614399518138892e-05
+    ]
+  }
+}

@@ -1,0 +1,363 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+"""Read recorded Platform H5 episodes (``sharpa-sim-episode``) as benchmark frames, and manage dataset splits.
+
+Every policy trains from these readers so that training samples use the same keys, joint order and image
+layout as the ObsFrames sent during evaluation. A session directory holds ``meta.json`` and either
+``<session>.h5`` (Platform sessions) or ``recording.hdf5`` (replay exports); both use the same H5 layout. Row ``i`` of an episode is the state after executing the
+action of row ``i``; row 0 is the initial boundary. The training target for the observation at row ``t``
+therefore starts with the action at row ``t + 1``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import h5py
+import json
+import numpy as np
+import random
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from sharpa_policy_protocol.codec import decode_jpeg
+from sharpa_policy_protocol.frames import make_obs_frame
+from sharpa_policy_protocol.spec import (
+    BASE,
+    CAM_HEAD,
+    CAM_LEFT_WRIST,
+    CAM_RIGHT_WRIST,
+    CORE,
+    D01,
+    LEFT_ARM,
+    LEFT_HAND,
+    RIGHT_ARM,
+    RIGHT_HAND,
+    TORSO,
+    EmbodimentSpec,
+    InterfaceSpec,
+)
+
+EPISODE_FORMAT = "sharpa-sim-episode"
+
+# For each D01 part: the metadata ``state_parts`` group whose joint order must match, and the H5 dataset path
+# below "state/", "action/" and "validity/<kind>/". The base velocity has no joint names to check.
+_PART_PATHS = {
+    LEFT_ARM: ("left_arm", "left_arm/joint/position"),
+    LEFT_HAND: ("left_hand", "left_hand/joint/position"),
+    RIGHT_ARM: ("right_arm", "right_arm/joint/position"),
+    RIGHT_HAND: ("right_hand", "right_hand/joint/position"),
+    TORSO: ("torso", "torso/position"),
+    BASE: (None, "chassis/vel"),
+}
+EPISODE_FILE_NAMES = ("{session}.h5", "recording.hdf5")
+"""Episode file names inside a session directory, in lookup order."""
+# H5 camera stream and the horizontal half used for each D01 camera key (None = whole image).
+_CAMERA_STREAMS = {
+    CAM_HEAD: ("binocular", 0),
+    CAM_LEFT_WRIST: ("wrist_left", None),
+    CAM_RIGHT_WRIST: ("wrist_right", None),
+}
+
+
+class EpisodeReader:
+    """Random access to one recorded episode's joint states, joint targets and camera images.
+
+    Joint arrays are loaded on construction; images are decoded on demand. The open H5 handle is not
+    pickled, so readers can be shared with DataLoader worker processes.
+    """
+
+    def __init__(
+        self,
+        path: str | Path,
+        embodiment: EmbodimentSpec = D01,
+        interface: InterfaceSpec = CORE,
+        end_row: int | None = None,
+    ):
+        """Load one episode.
+
+        Args:
+            path: Episode H5 file.
+            embodiment: Robot layout of the recording.
+            interface: Track whose joint parts, tactile sensors and cameras are read.
+            end_row: Keep only rows ``[0, end_row)``, for example to leave out the Stop → Home tail; None keeps all.
+        """
+        assert embodiment is D01, "Only the D01 recording layout is supported"
+        self.path = Path(path)
+        self.embodiment = embodiment
+        self.interface = interface
+        self._file: h5py.File | None = None
+        with h5py.File(self.path, "r") as file:
+            assert int(file.attrs.get("complete", 0)) == 1, f"{self.path} is not a complete recording"
+            metadata = json.loads(file.attrs["metadata_json"])
+            assert metadata["format"] == EPISODE_FORMAT, f"{self.path} has format {metadata['format']!r}"
+            states = {}
+            actions = {}
+            for key in interface.part_keys:
+                group, dataset = _PART_PATHS[key]
+                if group is not None:
+                    joint_names = tuple(metadata["state_parts"][group]["joint_names"])
+                    assert joint_names == embodiment.part(key).joint_names, f"{self.path} {group} joint order differs"
+                for kind, target in (("state", states), ("action", actions)):
+                    valid = file[f"validity/{kind}/{dataset}"][:]
+                    assert valid.all(), f"{self.path} has missing {kind} values in {dataset}"
+                    target[key] = file[f"{kind}/{dataset}"][:]
+            self.states = interface.concat(states, embodiment)
+            self.actions = interface.concat(actions, embodiment)
+            self.num_rows = len(self.states)
+            assert len(self.actions) == self.num_rows, f"{self.path} state and action rows differ"
+            # Tactile rows are aligned with the joint state rows.
+            sensors = {}
+            for key in interface.tactile_keys:
+                side, finger = key.split("_", 1)
+                group = file[f"observation/tactile/{side}/{finger}"]
+                sensors[key] = np.concatenate([group["force"][:], group["torque"][:]], axis=-1)
+                assert len(sensors[key]) == self.num_rows, f"{self.path} tactile {key} rows differ"
+                assert np.isfinite(sensors[key]).all(), f"{self.path} tactile {key} has non-finite values"
+            self.tactile = interface.concat_tactile(sensors, embodiment) if sensors else None
+            """Fingertip force/torque per row, ``(num_rows, tactile_dim)``; None when the track has no tactile input."""
+            self._image_ends = {}
+            for key in interface.camera_keys:
+                stream, _ = _CAMERA_STREAMS[key]
+                ends = file[f"observation/cameras/{stream}/len"][:]
+                assert len(ends) == self.num_rows, f"{self.path} {stream} is not sampled on every control step"
+                self._image_ends[stream] = ends.astype(np.int64)
+        if end_row is not None:
+            assert 2 <= end_row <= self.num_rows, f"{self.path} end_row {end_row} outside [2, {self.num_rows}]"
+            self.num_rows = end_row
+            self.states = self.states[:end_row]
+            self.actions = self.actions[:end_row]
+            if self.tactile is not None:
+                self.tactile = self.tactile[:end_row]
+            self._image_ends = {stream: ends[:end_row] for stream, ends in self._image_ends.items()}
+
+    def __getstate__(self):
+        state = self.__dict__.copy()
+        state["_file"] = None
+        return state
+
+    def __len__(self) -> int:
+        return self.num_rows
+
+    @property
+    def num_samples(self) -> int:
+        """Number of rows that have at least one future action."""
+        return self.num_rows - 1
+
+    def action_chunk(self, row: int, horizon: int) -> tuple[np.ndarray, np.ndarray]:
+        """Return the ``horizon`` joint targets that follow ``row`` and their padding mask.
+
+        Steps past the end of the episode repeat the last target and are marked as padding.
+
+        Args:
+            row: Observation row, in ``[0, num_samples)``.
+            horizon: Number of future actions.
+
+        Returns:
+            ``(actions, is_pad)`` with shapes ``(horizon, dim)`` and ``(horizon,)``.
+        """
+        assert 0 <= row < self.num_samples, f"Row {row} has no future action"
+        indices = np.arange(row + 1, row + 1 + horizon)
+        is_pad = indices >= self.num_rows
+        return self.actions[np.minimum(indices, self.num_rows - 1)], is_pad
+
+    def image(self, camera_key: str, row: int) -> np.ndarray:
+        """Decode the RGB image of ``camera_key`` captured at ``row``."""
+        if self._file is None:
+            self._file = h5py.File(self.path, "r")
+        stream, half = _CAMERA_STREAMS[camera_key]
+        ends = self._image_ends[stream]
+        start = 0 if row == 0 else int(ends[row - 1])
+        data = self._file[f"observation/cameras/{stream}/data"][start : int(ends[row])]
+        rgb = decode_jpeg(data.tobytes())
+        if half is not None:
+            # The binocular stream stores the left and right eyes side by side.
+            width = rgb.shape[1] // 2
+            rgb = rgb[:, half * width : (half + 1) * width]
+        camera = self.embodiment.camera(camera_key)
+        assert rgb.shape == (camera.height, camera.width, 3), f"{camera_key} decoded to {rgb.shape}"
+        return rgb
+
+    def obs_frame(self, row: int, instruction: str, env_idx: int = 0) -> dict:
+        """Return the ObsFrame the environment would have sent at ``row``."""
+        images = {key: self.image(key, row) for key in self.interface.camera_keys}
+        state = self.interface.split(self.states[row], self.embodiment)
+        tactile = None if self.tactile is None else self.interface.split_tactile(self.tactile[row], self.embodiment)
+        return make_obs_frame(env_idx, instruction, images, state, tactile)
+
+    def close(self) -> None:
+        if self._file is not None:
+            self._file.close()
+            self._file = None
+
+
+def episode_file(session_dir: Path) -> Path:
+    """Return the episode H5 of a session directory; the first existing name in ``EPISODE_FILE_NAMES``."""
+    for name in EPISODE_FILE_NAMES:
+        path = session_dir / name.format(session=session_dir.name)
+        if path.is_file():
+            return path
+    return session_dir / EPISODE_FILE_NAMES[0].format(session=session_dir.name)
+
+
+def session_meta(session_dir: Path) -> dict:
+    """Return a session's meta.json, or an empty dict when it is missing."""
+    meta_path = session_dir / "meta.json"
+    return json.loads(meta_path.read_text()) if meta_path.is_file() else {}
+
+
+def is_complete_session(session_dir: Path) -> bool:
+    """Whether a session directory holds a finalized meta.json and a complete H5 recording.
+
+    Platform sessions mark ``finalized`` at the top level; replay exports mark it under ``native_metadata``
+    and also require ``status == "complete"``.
+    """
+    meta = session_meta(session_dir)
+    h5_path = episode_file(session_dir)
+    if not meta or not h5_path.is_file():
+        return False
+    finalized = meta.get("finalized", (meta.get("native_metadata") or {}).get("finalized", False))
+    if not finalized or meta.get("status", "complete") != "complete":
+        return False
+    with h5py.File(h5_path, "r") as file:
+        return int(file.attrs.get("complete", 0)) == 1
+
+
+def session_task(session_dir: Path) -> str | None:
+    """Return the task id recorded in a session's meta.json, such as ``"T01"``, or None."""
+    return (session_meta(session_dir).get("task") or {}).get("id")
+
+
+@dataclass
+class DatasetManifest:
+    """Sessions and instruction of one training dataset, split once and shared by every policy."""
+
+    root: Path
+    """Directory that holds one subdirectory per session."""
+
+    instruction: str
+    """Language instruction used for every session without its own entry in ``instructions``."""
+
+    train: list[str]
+    val: list[str]
+    instructions: dict[str, str]
+    """Per-session instruction overrides keyed by session name."""
+
+    end_rows: dict[str, int] = field(default_factory=dict)
+    """Rows kept per session, ``[0, end_row)``, such as up to the operator's Stop; other sessions keep every row."""
+
+    def episode_path(self, session: str) -> Path:
+        return episode_file(self.root / session)
+
+    def instruction_for(self, session: str) -> str:
+        return self.instructions.get(session, self.instruction)
+
+    def reader(self, session: str, interface: InterfaceSpec = CORE) -> EpisodeReader:
+        """Return the episode reader of ``session``, cut at its entry in ``end_rows``."""
+        return EpisodeReader(self.episode_path(session), interface=interface, end_row=self.end_rows.get(session))
+
+    def save(self, path: str | Path) -> None:
+        payload = {
+            "version": 1,
+            "root": str(self.root),
+            "instruction": self.instruction,
+            "instructions": self.instructions,
+            "train": self.train,
+            "val": self.val,
+        }
+        if self.end_rows:
+            payload["end_rows"] = self.end_rows
+        Path(path).write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+
+    @classmethod
+    def load(cls, path: str | Path, root: str | Path | None = None) -> DatasetManifest:
+        """Load a manifest; ``root`` relocates the session directories, for example on a training node."""
+        payload = json.loads(Path(path).read_text())
+        assert payload["version"] == 1, f"Unsupported manifest version {payload['version']}"
+        return cls(
+            root=Path(root if root is not None else payload["root"]),
+            instruction=payload["instruction"],
+            train=list(payload["train"]),
+            val=list(payload["val"]),
+            instructions=dict(payload.get("instructions", {})),
+            end_rows={session: int(row) for session, row in payload.get("end_rows", {}).items()},
+        )
+
+
+def make_manifest(
+    root: Path,
+    instruction: str,
+    val_fraction: float,
+    seed: int,
+    tasks: tuple[str, ...] = (),
+    task_instructions: dict[str, str] | None = None,
+) -> DatasetManifest:
+    """Split every complete session under ``root`` into train and val by session, deterministically.
+
+    Args:
+        root: Directory holding one subdirectory per session.
+        instruction: Language instruction shared by the sessions.
+        val_fraction: Fraction of sessions held out for validation.
+        seed: Seed of the session shuffle.
+        tasks: Task ids from meta.json to keep, such as ``("T01", "T02")``; empty keeps every task.
+        task_instructions: Instruction per task id; sessions of these tasks get it as their own instruction.
+    """
+    sessions = []
+    instructions = {}
+    for path in sorted(root.iterdir()):
+        if path.is_dir() and is_complete_session(path) and (not tasks or session_task(path) in tasks):
+            sessions.append(path.name)
+            task = session_task(path)
+            if task_instructions and task in task_instructions:
+                instructions[path.name] = task_instructions[task]
+    assert sessions, f"No complete sessions under {root}" + (f" for tasks {tasks}" if tasks else "")
+    shuffled = list(sessions)
+    random.Random(seed).shuffle(shuffled)
+    num_val = round(len(shuffled) * val_fraction)
+    return DatasetManifest(
+        root=root,
+        instruction=instruction,
+        train=sorted(shuffled[num_val:]),
+        val=sorted(shuffled[:num_val]),
+        instructions=instructions,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Write a train/val manifest for recorded D01 sessions.")
+    parser.add_argument("--root", type=Path, required=True, help="Directory holding one subdirectory per session")
+    parser.add_argument("--instruction", required=True, help="Language instruction shared by the sessions")
+    parser.add_argument("--val_fraction", type=float, default=0.1)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--task", action="append", default=[], help="Keep only this meta.json task id; repeatable")
+    parser.add_argument(
+        "--task_instruction", action="append", default=[], help="TASK=instruction for that task's sessions; repeatable"
+    )
+    parser.add_argument(
+        "--scene_dir",
+        type=Path,
+        default=None,
+        help="Task scene JSONs (e.g. projects/grimo/scenes); each task.instruction applies to that task's sessions",
+    )
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    task_instructions = {}
+    if args.scene_dir is not None:
+        for path in sorted(args.scene_dir.glob("*.json")):
+            task = json.loads(path.read_text()).get("task") or {}
+            if task.get("id") and task.get("instruction"):
+                task_instructions[task["id"]] = task["instruction"]
+    # Instructions given on the command line take precedence over the scene files.
+    task_instructions.update(item.split("=", 1) for item in args.task_instruction)
+    manifest = make_manifest(
+        args.root.resolve(), args.instruction, args.val_fraction, args.seed, tuple(args.task), task_instructions
+    )
+    manifest.save(args.out)
+    print(f"{len(manifest.train)} train and {len(manifest.val)} val sessions written to {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

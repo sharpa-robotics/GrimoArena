@@ -1,0 +1,23 @@
+{
+  "track": "mobile",
+  "action_horizon": 50,
+  "action_dim": 72,
+  "model_state_dim": 72,
+  "tactile_clip": 5.0,
+  "full_chunks_only": true,
+  "absolute_parts": [
+    "torso_joint_state"
+  ],
+  "pad_images": true,
+  "batch_size": 256,
+  "num_train_steps": 48200,
+  "peak_lr": 2.5e-05,
+  "warmup_steps": 1000,
+  "decay_steps": 48200,
+  "decay_lr": 2.5e-06,
+  "ema_decay": 0.99,
+  "num_workers": 8,
+  "save_interval": 5000,
+  "log_interval": 10,
+  "seed": 42
+}

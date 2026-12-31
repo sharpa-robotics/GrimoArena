@@ -1,0 +1,253 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Public evaluation setting of the 24 Grimo tasks: three conditions that share one set of evaluation layouts.
+# The Grimo Arena leaderboard is scored with its own layouts, lightings, HDRs and floors, which are not published, so
+# scores under this setting are for development and do not compare with the leaderboard's.
+#
+# A keeps the recorded scene, B changes the lighting, and C the background and the color of the surface under the task's
+# objects.
+#
+# Every task runs `layouts` episodes per condition. Layout i uses placement seed seed_base + i under every
+# condition, so all conditions start from the same layouts and their outcomes pair up episode by episode.
+# Lighting and background are build-time and shared by a Run's environments, so B and C split the layouts into
+# `visual_variants` consecutive groups: group k runs as one Run under the k-th lighting (B) or HDR (C), the same for
+# every task. C's surface color differs between the layouts of a group and depends on the task. A keeps the recorded scene and packs up to grimo_eval --num_envs layouts into one Run.
+name: grimo24_v1 (public)
+seed_base: 950000  # The 2026-11-26 recordings used the scene seeds 42 and 43.
+layouts: 50
+visual_variants: 10  # Lightings of B and HDRs of C; each covers layouts / visual_variants layouts.
+# Time limit per task: 1.5 x the longest of the task's 100 training recordings (manifest grimo24_20261202), measured
+# up to the operator's Stop, rounded up to 10 s. Every recording fits; the margin allows for slower policies.
+# The limits are part of the setting: results under different limits are not comparable. median_s also defines
+# the secondary metric "success within the median recording time".
+time_limits:
+  T01: {limit_s: 100.0, median_s: 26.5, longest_s: 61.2}
+  T02: {limit_s: 130.0, median_s: 26.3, longest_s: 84.6}
+  T03: {limit_s: 120.0, median_s: 34.0, longest_s: 74.9}
+  T04: {limit_s: 80.0, median_s: 27.6, longest_s: 52.5}
+  T05: {limit_s: 100.0, median_s: 30.3, longest_s: 64.7}
+  T06: {limit_s: 120.0, median_s: 43.6, longest_s: 77.2}
+  T07: {limit_s: 100.0, median_s: 33.4, longest_s: 62.8}
+  T08: {limit_s: 180.0, median_s: 60.4, longest_s: 114.8}
+  T09: {limit_s: 60.0, median_s: 24.9, longest_s: 34.6}
+  T10: {limit_s: 60.0, median_s: 20.7, longest_s: 34.7}
+  T11: {limit_s: 60.0, median_s: 21.6, longest_s: 35.7}
+  T12: {limit_s: 60.0, median_s: 22.9, longest_s: 33.4}
+  T13: {limit_s: 90.0, median_s: 27.0, longest_s: 55.9}
+  T14: {limit_s: 160.0, median_s: 64.4, longest_s: 105.4}
+  T15: {limit_s: 100.0, median_s: 41.2, longest_s: 65.0}
+  T16: {limit_s: 50.0, median_s: 19.4, longest_s: 28.3}
+  T17: {limit_s: 80.0, median_s: 23.5, longest_s: 47.7}
+  T18: {limit_s: 80.0, median_s: 24.7, longest_s: 46.9}
+  T19: {limit_s: 70.0, median_s: 31.1, longest_s: 41.2}
+  T20: {limit_s: 70.0, median_s: 32.1, longest_s: 45.7}
+  T21: {limit_s: 70.0, median_s: 28.8, longest_s: 45.5}
+  T22: {limit_s: 100.0, median_s: 46.3, longest_s: 66.4}
+  T23: {limit_s: 180.0, median_s: 91.5, longest_s: 115.8}
+  T24: {limit_s: 100.0, median_s: 37.8, longest_s: 60.2}
+# Task categories of the task library; results are also reported per category, each the unweighted mean of
+# its tasks.
+categories:
+  Rearrangement: [T01, T02, T03, T04, T05]
+  Articulation: [T06, T07, T08]
+  Assembly: [T09, T10, T11, T12, T13, T14, T15]
+  Tool Use: [T16, T17, T18, T19]
+  Whole-Body Coordination: [T20, T21, T22, T23, T24]
+room:
+  asset: low_collision_room
+  default_prim: Room
+  panel_lights:  # RectLights below the default prim; they, not the dome light, light the room's interior.
+    - Lights/Panel_0_0
+    - Lights/Panel_0_1
+    - Lights/Panel_1_0
+    - Lights/Panel_1_1
+    - Lights/Panel_2_0
+    - Lights/Panel_2_1
+  panel_intensity: 40000.0  # Authored intensity of every panel in room.usda.
+conditions:
+  A:
+    description: task JSON geometry, recorded lighting
+  B:
+    description: task JSON geometry; ceiling panels rescaled and recolored per visual variant
+    # Lighting of each visual variant, in order: panel intensity relative to panel_intensity, and panel color.
+    lightings:
+      - {intensity_scale: 1.7, rgb: [1.0, 0.77, 0.54], label: 3500K}
+      - {intensity_scale: 0.75, rgb: [0.72, 0.6, 1.0], label: violet}
+      - {intensity_scale: 2.4, rgb: [0.87, 0.91, 1.0], label: 8000K}
+      - {intensity_scale: 0.42, rgb: [1.0, 0.71, 0.42], label: 3000K}
+      - {intensity_scale: 1.2, rgb: [1.0, 0.92, 0.5], label: yellow}
+      - {intensity_scale: 0.55, rgb: [0.55, 0.7, 1.0], label: blue}
+      - {intensity_scale: 2.8, rgb: [1.0, 0.89, 0.81], label: 5000K}
+      - {intensity_scale: 0.9, rgb: [0.55, 1.0, 0.78], label: teal}
+      - {intensity_scale: 2.0, rgb: [1.0, 0.62, 0.58], label: red}
+      - {intensity_scale: 0.38, rgb: [1.0, 0.95, 0.93], label: 6000K}
+  C:
+    description: task JSON geometry; room walls, ceiling and carpet hidden, textured floor and HDR environment per visual variant, object-colored surface per layout
+    # Visual-only prims below the room asset; the invisible Floor collider stays, so physics is unchanged.
+    # Without walls a Run's other environments could show through; at grimo_eval's 15 m spacing the first frames of
+    # a 5-environment Run match a 1-environment Run up to render noise (T09 and T21, 2026-12-04).
+    hidden_room_prims:
+      - Background/Legacy/PartitionSouth
+      - Background/Legacy/PartitionNorth
+      - Background/Legacy/PartitionBack
+      - Background/Legacy/PartitionEnd
+      - Background/Legacy/SkirtingSouth
+      - Background/Legacy/SkirtingNorth
+      - Background/Legacy/SkirtingBack
+      - Background/Legacy/SkirtingEnd
+      - Background/Legacy/UpperSouth
+      - Background/Legacy/UpperNorth
+      - Background/Legacy/UpperBack
+      - Background/Legacy/Ceiling
+      - Background/Legacy/FloorVisual
+    # Dome-light textures, looked up in --hdr_dir; visual variant k uses the k-th. All are CC0 from polyhaven.com.
+    hdr_files:
+      - lebombo_2k.hdr
+      - brown_photostudio_04_2k.hdr
+      - studio_country_hall_2k.hdr
+      - small_empty_room_3_2k.hdr
+      - school_hall_2k.hdr
+      - photo_studio_loft_hall_2k.hdr
+      - yoga_room_2k.hdr
+      - brown_photostudio_06_2k.hdr
+      - christmas_photo_studio_05_2k.hdr
+      - small_empty_house_2k.hdr
+    # Floor laid in place of the hidden carpet; every task sees the same floor under the same HDR. It has no
+    # collider, so physics is unchanged.
+    floor:
+      footprint_xy: [[-3.4114, -5.19], [2.0098, 5.937]]  # Room-frame extent of the hidden carpet (FloorVisual).
+      height_m: 0.001
+      # Floor textures in --floor_dir, 2.5 mm per pixel over the footprint (2168 x 4451 px), with the UsdPreviewSurface
+      # roughness of each; visual variant k uses the k-th. make_floors.py in the same directory writes them.
+      textures:
+        ash: {file: ash.png, roughness: 0.45}
+        blue_carpet: {file: blue_carpet.png, roughness: 0.95}
+        terracotta: {file: terracotta.png, roughness: 0.55}
+        marble: {file: marble.png, roughness: 0.2}
+        green_linoleum: {file: green_linoleum.png, roughness: 0.4}
+        cherry: {file: cherry.png, roughness: 0.4}
+        sandstone: {file: sandstone.png, roughness: 0.6}
+        herringbone: {file: herringbone.png, roughness: 0.45}
+        white_hexagon: {file: white_hexagon.png, roughness: 0.3}
+        cork: {file: cork.png, roughness: 0.8}
+    # Color of the surface under the task's objects.
+    surface_color:
+      # What each layout of a visual variant does, in order, so that every HDR and floor meets all three: `same` paints
+      # the surface in an object's color itself, `near` in a color near_delta_e (CIE76) away in a random direction, and
+      # `recorded` leaves the surface as recorded. About 2 is just noticeable side by side; at 12 both still read as
+      # similar colors. The task's objects take turns over its `same` layouts, and likewise over its `near` ones.
+      layout_matches: [near, recorded, same, near, same]
+      near_delta_e: [3.0, 12.0]
+      roughness: 0.6  # UsdPreviewSurface roughness of the paint, which has no texture and is not metallic.
+      # Visual meshes (or their material subsets) of each surface, below the room asset. None of them carries a
+      # collider or physics material, so physics is unchanged.
+      surfaces:
+        desk: [Background/desk/Asset/ReviewedVisual/mesh_000]
+        dining_table: [Background/dining_table/Asset/ReviewedVisual/mesh_000]
+        coffee_table:
+          - Background/coffee_table/Asset/ReviewedVisual/mesh_000/OakTop
+          - Background/coffee_table/Asset/ReviewedVisual/mesh_000/OakSurfaces
+          - Background/coffee_table/Asset/ReviewedVisual/mesh_000/OakEdge
+        kitchen_counter:  # The three cabinets' countertops form one counter; each is two coincident meshes.
+          - cabinet_left/Body/ReviewedVisual/mesh_035
+          - cabinet_left/Body/ReviewedVisual/mesh_036
+          - cabinet_middle/Body/ReviewedVisual/mesh_035
+          - cabinet_middle/Body/ReviewedVisual/mesh_036
+          - cabinet_right/Body/ReviewedVisual/mesh_035
+          - cabinet_right/Body/ReviewedVisual/mesh_036
+        cooktop_glass: [Background/Legacy/cooktop/ReviewedVisual/mesh_014/Baked_original_glass_appearance]
+        # Cabinets and shelves take the color as a whole, boards, sides and back, so that no single odd part points at
+        # the object. The kitchen cabinets keep their doors, plinth and front rail, which show while the doors are closed.
+        right_cabinet_body:  # Back, sides, middle posts and divider, upper back rail, bottom and the two inner shelves.
+          - cabinet_right/Body/ReviewedVisual/mesh_006
+          - cabinet_right/Body/ReviewedVisual/mesh_021
+          - cabinet_right/Body/ReviewedVisual/mesh_027
+          - cabinet_right/Body/ReviewedVisual/mesh_023
+          - cabinet_right/Body/ReviewedVisual/mesh_024
+          - cabinet_right/Body/ReviewedVisual/mesh_025
+          - cabinet_right/Body/ReviewedVisual/mesh_034
+          - cabinet_right/Body/ReviewedVisual/mesh_022
+          - cabinet_right/Body/ReviewedVisual/mesh_028
+          - cabinet_right/Body/ReviewedVisual/mesh_029
+        middle_cabinet_body:
+          - cabinet_middle/Body/ReviewedVisual/mesh_006
+          - cabinet_middle/Body/ReviewedVisual/mesh_021
+          - cabinet_middle/Body/ReviewedVisual/mesh_027
+          - cabinet_middle/Body/ReviewedVisual/mesh_023
+          - cabinet_middle/Body/ReviewedVisual/mesh_024
+          - cabinet_middle/Body/ReviewedVisual/mesh_025
+          - cabinet_middle/Body/ReviewedVisual/mesh_034
+          - cabinet_middle/Body/ReviewedVisual/mesh_022
+          - cabinet_middle/Body/ReviewedVisual/mesh_028
+          - cabinet_middle/Body/ReviewedVisual/mesh_029
+        bedside_drawer:  # The whole drawer with its front; the table around it stays.
+          - Background/bedside_table/Asset/bedside_drawer/ReviewedVisual/mesh_007/V5_drawer_fiberboard
+          - Background/bedside_table/Asset/bedside_drawer/ReviewedVisual/mesh_007/V5_observed_pine
+          - Background/bedside_table/Asset/bedside_drawer/ReviewedVisual/mesh_007/V5_bedside_drawer_front
+          - Background/bedside_table/Asset/bedside_drawer/ReviewedVisual/mesh_007/Side_UpperSide
+          - Background/bedside_table/Asset/bedside_drawer/ReviewedVisual/mesh_007/Side_LowerSide
+        white_shelf_body:  # Sides, back, plinth and the five boards.
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_000
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_004
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_008
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_009
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_012
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_010
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_011
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_021
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_022
+          - Background/white_shelf/Asset/ReviewedVisual/mesh_023
+        bookcase_2_body:  # Sides, back, top trim and the six boards.
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_000
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_001
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_002
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_009
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_003
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_004
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_005
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_006
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_007
+          - Background/wood_bookcase_2/Asset/ReviewedVisual/mesh_008
+        floor: [EvalFloor/Floor]  # The floor C lays in place of the carpet; painted, it loses its texture.
+      # Surfaces the task's objects start on, and the sRGB color most of each object's surface has, measured from its
+      # materials and textures by projects.grimo.evaluation.camouflage_colors. Objects of the same color are listed once. The metal box
+      # of T07 looks darker than its material's color, so its color is the one that looks like the box in rendered images.
+      # extra_surfaces are painted only in the color of the named object: the cooktop stays black unless the color is one
+      # that a real cooktop has.
+      tasks:
+        T01: {surfaces: [desk], objects: {pen_holder_1: "#1d1d1d"}}
+        T02: {surfaces: [kitchen_counter], objects: {spice_bottle_1_1: "#c3c7a1", spice_bottle_1_2: "#d7e2eb", spice_bottle_1_3: "#e9bbaf"}}
+        T03: {surfaces: [dining_table], objects: {blue_plate: "#aed2e7", blue_placemat: "#3c5f57"}}
+        T04: {surfaces: [desk], objects: {desk_book: "#e2e1de"}}
+        T05: {surfaces: [coffee_table], objects: {red_drink_can: "#d0080e", silver_drink_can: "#c0c3c6"}}
+        T06: {surfaces: [kitchen_counter], objects: {apple: "#d91a1b"}}
+        T07: {surfaces: [bedside_drawer], objects: {bedside_metal_box: "#9c9795"}}
+        T08: {surfaces: [right_cabinet_body], objects: {counter_blue_bowl: "#aed2e7"}}
+        T09: {surfaces: [desk], objects: {desk_adapter: "#eaeeef", power_strip: "#e6e6e6"}}
+        T10: {surfaces: [kitchen_counter], objects: {counter_pink_plate: "#f2acb2"}}
+        T11: {surfaces: [kitchen_counter], objects: {kettle: "#141413", kettle_power_base: "#202020"}}
+        T12: {surfaces: [dining_table], objects: {tree_red_mug: "#c81d24", tree_white_mug: "#eae9e6"}}
+        T13: {surfaces: [white_shelf_body], objects: {hanger_1: "#1e2126"}}
+        T14: {surfaces: [bookcase_2_body, desk], objects: {bulb_storage_box: "#d2cec4", lamp_stand: "#e4e3dd"}}
+        T15:
+          surfaces: [kitchen_counter]
+          extra_surfaces: {hanging_frying_pan: [cooktop_glass]}
+          objects: {pepper_mill: "#65492a", hanging_frying_pan: "#2f3235"}
+        T16:
+          surfaces: [kitchen_counter]
+          extra_surfaces: {fried_egg: [cooktop_glass], hanging_frying_pan: [cooktop_glass]}
+          objects: {kitchen_tongs: "#b6213d", fried_egg: "#b5cbbe", hanging_frying_pan: "#2f3235"}
+        T17:
+          surfaces: [kitchen_counter]
+          extra_surfaces: {hanging_frying_pan: [cooktop_glass]}
+          objects: {wooden_spatula: "#b29370", hanging_frying_pan: "#2f3235"}
+        T18: {surfaces: [desk], objects: {paper_ball_1: "#e6e6e4", dustpan: "#cacac8"}}
+        T19: {surfaces: [desk], objects: {pen_holder_1: "#1d1d1d"}}  # The scissors start inside this holder.
+        T20: {surfaces: [white_shelf_body], objects: {floor_storage_box: "#cccbc4"}}
+        T21: {surfaces: [floor], objects: {office_chair: "#252628"}}
+        T22: {surfaces: [floor], objects: {floor_storage_box: "#cccbc4"}}
+        T23: {surfaces: [kitchen_counter], objects: {serving_tray: "#c5895b", tray_white_mug: "#eae9e6"}}
+        T24: {surfaces: [middle_cabinet_body], objects: {hanging_frying_pan: "#2f3235"}}

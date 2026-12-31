@@ -1,0 +1,99 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Furniture and object layout of the Grimo room, solved by Arena's relation solver:
+#   python -m sharpa_d01.scene_layout --spec projects/grimo/scenes/scene_layout.yaml --out <dir> --seed 0
+#
+# Furniture: each block is a group of floor-standing pieces that moves as one rigid unit, together with the items
+# fixed to them (fixtures, and items resting on a piece off its surfaces: in drawers and cabinets, hanging) and the
+# start pose of every task whose robot stands at it. A block with walls goes against one of them, drawn per layout,
+# its back to that wall; a block without walls may stand anywhere on the floor with a yaw that is a multiple of 90
+# degrees. Pieces and items not in a block keep their pose and are obstacles.
+# Objects: items resting on a surface below, with everything resting on them, go to a random surface where they fit.
+# Names are room prim names or paths: Background/<name>, Background/Legacy/<name> or a child of the room.
+# Paths are relative to this file.
+room: ../../../sharpa_d01/assets/real2sim_kosmo/room.usda
+scenes: T[0-9][0-9]_*.json  # Task scenes; a task's ID is its task.id, else the file stem.
+room_scene: room.json  # The whole room without a task.
+containers: [Background, Background/Legacy]  # Room prims whose children are the room's prims.
+walls:  # Room walls and the side of each that faces the room interior, in the room frame.
+  south: {prim: Background/Legacy/PartitionSouth, interior: negative_x}
+  north: {prim: Background/Legacy/PartitionNorth, interior: positive_x}
+  back: {prim: Background/Legacy/PartitionBack, interior: negative_y}
+  end: {prim: Background/Legacy/PartitionEnd, interior: positive_y}
+structure:  # Room prims that never move: floor, walls, ceiling and lights.
+  - Background/Legacy/Floor
+  - Background/Legacy/FloorVisual
+  - Background/Legacy/PartitionSouth
+  - Background/Legacy/PartitionNorth
+  - Background/Legacy/PartitionBack
+  - Background/Legacy/PartitionEnd
+  - Background/Legacy/SkirtingSouth
+  - Background/Legacy/SkirtingNorth
+  - Background/Legacy/SkirtingBack
+  - Background/Legacy/SkirtingEnd
+  - Background/Legacy/UpperSouth
+  - Background/Legacy/UpperNorth
+  - Background/Legacy/UpperBack
+  - Background/Legacy/Ceiling
+  - Lights
+wall_gap_m: 0.02  # Gap between a block's back and its wall.
+robot_clearance_m: 0.35  # Half side of the square kept free around each task's robot start, moved with its block.
+blocks:  # pieces, walls (none: free-standing), or fixed: true for built-in furniture that keeps its pose.
+  kitchen:
+    pieces: [cabinet_left, cabinet_middle, cabinet_right]
+    walls: [south, north, back, end]
+  bed:
+    pieces: [bed_frame, bedside_table, lamp_stand]
+    walls: [south, north, back, end]
+  wardrobe:
+    pieces: [white_shelf, white_wardrobe]
+    walls: [back, south, north, end]
+  bookcases:
+    pieces: [wood_bookcase_1, wood_bookcase_2]
+    walls: [back, south, north, end]
+  study:
+    pieces: [desk, office_chair]
+    walls: [north, south, back, end]
+  living:
+    pieces: [sofa, coffee_table, living_bin]
+    walls: [north, south, back, end]
+  dining:
+    pieces: [dining_table, red_chair, blue_chair, waste_bin]
+    walls: []
+open_headroom_m: 0.5  # Height objects may have on a surface with nothing above it.
+surfaces:  # Surfaces objects may rest on: furniture prim and the height of its top or shelf board. Extents and the
+  # free height up to the next board come from the prim's mesh; optional x and y: [min, max] keep part of it.
+  counter_left: {prim: cabinet_left, z: 0.85}
+  counter_middle: {prim: cabinet_middle, z: 0.85}
+  counter_right: {prim: cabinet_right, z: 0.85}
+  dining_table: {prim: dining_table, z: 0.75}
+  desk: {prim: desk, z: 0.75}
+  coffee_table: {prim: coffee_table, z: 0.46}
+  coffee_table_lower: {prim: coffee_table, z: 0.21}
+  bedside_table: {prim: bedside_table, z: 0.55}
+  bed: {prim: mattress, z: 0.60}
+  white_shelf_1: {prim: white_shelf, z: 0.09}
+  white_shelf_2: {prim: white_shelf, z: 0.61}
+  white_shelf_3: {prim: white_shelf, z: 1.09}
+  white_shelf_4: {prim: white_shelf, z: 1.54}
+  bookcase_1_1: {prim: wood_bookcase_1, z: 0.02}
+  bookcase_1_2: {prim: wood_bookcase_1, z: 0.375}
+  bookcase_1_3: {prim: wood_bookcase_1, z: 0.75}
+  bookcase_1_4: {prim: wood_bookcase_1, z: 1.13}
+  bookcase_1_5: {prim: wood_bookcase_1, z: 1.56}
+  bookcase_2_1: {prim: wood_bookcase_2, z: 0.02}
+  bookcase_2_2: {prim: wood_bookcase_2, z: 0.38}
+  bookcase_2_3: {prim: wood_bookcase_2, z: 0.75}
+  bookcase_2_4: {prim: wood_bookcase_2, z: 1.13}
+  bookcase_2_5: {prim: wood_bookcase_2, z: 1.56}
+# Low obstacles on a surface (placemats, the power strip, the cooktop) stay boxes in Arena problems, as when these
+# layouts were first generated; true makes them columns that nothing stands on, which changes some task scenes.
+low_obstacle_columns: false
+# Name patterns of furniture although they rest on a surface: they keep their place and move with their block.
+fixtures: [mini_fridge, cooktop, bed_pillow, book_1_*, book_2_*]
+# Objects that move as one unit, or rules for single objects, by member name patterns. yaw: random (default) or
+# aligned (turns with the furniture it goes to); surfaces: name patterns of the surfaces allowed (all by default).
+object_groups: {}

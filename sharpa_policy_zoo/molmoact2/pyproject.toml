@@ -1,0 +1,31 @@
+# Isolated environment for training and serving MolmoAct2 on the D01 benchmark.
+# Run from the repository root with PYTHONPATH=. so that sharpa_policy_protocol and
+# sharpa_policy_zoo are importable; see sharpa_policy_zoo/README.md.
+
+[project]
+name = "sharpa-policy-zoo-molmoact2"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # MolmoAct2's experiments/README.md installs `experiments[all]` and `experiments/lerobot[async,libero]`
+    # editable; the training extra and the plain LeRobot package are the parts that training and serving use.
+    "ai2-molmo[train]",
+    "lerobot",
+    # Imported by launch_scripts/train_lerobot.py but not declared by the package.
+    "debugpy",
+    "h5py>=3.8",
+    "msgpack>=1.0",
+    "websockets>=14.0",
+    "pillow>=10.0",
+]
+
+[tool.uv]
+package = false
+# omegaconf 2.4 rejects MolmoAct2's fixed-length tuple defaults (VideoLoaderConfig.candidate_sampling_fps); MolmoAct2's
+# pinned commit predates it.
+constraint-dependencies = ["omegaconf<2.4"]
+
+[tool.uv.sources]
+# setup_env.sh checks out MolmoAct2 at the pinned commit into .upstream/.
+ai2-molmo = { path = ".upstream/experiments", editable = true }
+lerobot = { path = ".upstream/experiments/lerobot", editable = true }

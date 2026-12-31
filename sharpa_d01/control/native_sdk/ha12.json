@@ -1,0 +1,739 @@
+{
+  "arms": [
+    {
+      "arm_side": "left",
+      "limits": {
+        "joint_position_min": [
+          -1.6144,
+          -2.0944,
+          -1.2217,
+          -0.1745,
+          -1.5708,
+          -1.0472,
+          -0.8727
+        ],
+        "joint_position_max": [
+          4.2673,
+          0.3491,
+          4.3633,
+          2.2689,
+          2.618,
+          1.5708,
+          0.8727
+        ],
+        "joint_torque_max": [
+          100.0,
+          100.0,
+          49.0,
+          59.06,
+          29.53,
+          25.2,
+          25.2
+        ],
+        "joint_speed_max": [
+          8.3776,
+          8.3776,
+          8.3776,
+          11.4605,
+          22.921,
+          26.7035,
+          26.7035
+        ],
+        "joint_position_error_safety": [
+          0.3491,
+          0.3491,
+          0.3491,
+          0.3491,
+          0.6982,
+          0.6982,
+          0.6982
+        ],
+        "joint_torque_error_safety": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_position_feedback_buffer": [
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262
+        ],
+        "soft_limit_buffer": [
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873
+        ],
+        "soft_limit_k": [
+          150.0,
+          150.0,
+          150.0,
+          100.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "joint_torque_clamp": [
+          40.0,
+          40.0,
+          24.0,
+          24.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "motor_speed_max": [
+          8.3776,
+          8.3776,
+          8.3776,
+          26.7035,
+          26.7035,
+          26.7035,
+          26.7035
+        ],
+        "motor_speed_safety": [
+          8.3776,
+          8.3776,
+          8.3776,
+          26.7035,
+          26.7035,
+          26.7035,
+          26.7035
+        ],
+        "motor_torque_max": [
+          63.0,
+          63.0,
+          36.75,
+          6.9,
+          6.9,
+          6.9,
+          6.9
+        ],
+        "motor_current_max": [
+          20.0,
+          20.0,
+          20.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ]
+      },
+      "joint_map": {
+        "joint_drive_types": [
+          "direct",
+          "direct",
+          "direct",
+          "diff_com",
+          "diff_dif",
+          "diff_com",
+          "diff_dif"
+        ],
+        "joint_motor_ids_a": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          5,
+          5
+        ],
+        "joint_motor_ids_b": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          6,
+          6
+        ],
+        "joint_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.5,
+          1.0,
+          -1.0
+        ],
+        "motor_drive_types": [
+          "norm",
+          "norm",
+          "norm",
+          "pos",
+          "neg",
+          "pos",
+          "neg"
+        ],
+        "motor_joint_ids_a": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          5,
+          5
+        ],
+        "motor_joint_ids_b": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          6,
+          6
+        ],
+        "motor_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "motor_types": [
+          "isvd88c",
+          "isvd88c",
+          "isvd88c",
+          "isvd57c",
+          "isvd57c",
+          "isvd57c",
+          "isvd57c"
+        ],
+        "motor_directions": [
+          -1,
+          -1,
+          1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "gear_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cable_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          2.34375,
+          2.34375,
+          1.0,
+          1.0
+        ],
+        "torque_constants": [
+          1.09,
+          1.09,
+          1.09,
+          1.48,
+          1.48,
+          1.48,
+          1.48
+        ]
+      },
+      "joint_command_interpolator": {
+        "enabled": true,
+        "lookahead": "predict",
+        "first_segment": "quintic",
+        "zero_end_velocity": false,
+        "nominal_command_period_s": 0.02,
+        "segment_period_scale": 1.5,
+        "max_segment_period_s": 0.2,
+        "end_of_segment_decay_s": 0.05,
+        "max_velocity": 10.0,
+        "max_acceleration": 30.0
+      },
+      "runtime": {
+        "trajectory_vmax": 3.0,
+        "trajectory_amax": 9.0,
+        "max_command_error_deg_by_axis": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "max_command_hold_deg_by_axis": [
+          20,
+          20,
+          20,
+          20,
+          30,
+          30,
+          30
+        ],
+        "max_command_catch_up_deg_s_by_axis": [
+          120,
+          120,
+          180,
+          180,
+          360,
+          360,
+          360
+        ]
+      },
+      "load_inertia": {
+        "m": 1.2,
+        "com_x": 0.0,
+        "com_y": 0.0,
+        "com_z": 0.05,
+        "Ixx": 0.0,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyy": 0.0,
+        "Iyz": 0.0,
+        "Izz": 0.0
+      }
+    },
+    {
+      "arm_side": "right",
+      "limits": {
+        "joint_position_min": [
+          -1.6144,
+          -2.0944,
+          -1.2217,
+          -0.1745,
+          -1.5708,
+          -1.0472,
+          -0.8727
+        ],
+        "joint_position_max": [
+          4.2673,
+          0.3491,
+          4.3633,
+          2.2689,
+          2.618,
+          1.5708,
+          0.8727
+        ],
+        "joint_torque_max": [
+          100.0,
+          100.0,
+          49.0,
+          59.06,
+          29.53,
+          25.2,
+          25.2
+        ],
+        "joint_speed_max": [
+          8.3776,
+          8.3776,
+          8.3776,
+          11.4605,
+          22.921,
+          26.7035,
+          26.7035
+        ],
+        "joint_position_error_safety": [
+          0.3491,
+          0.3491,
+          0.3491,
+          0.3491,
+          0.6982,
+          0.6982,
+          0.6982
+        ],
+        "joint_torque_error_safety": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_position_feedback_buffer": [
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262,
+          0.0262
+        ],
+        "soft_limit_buffer": [
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873,
+          0.0873
+        ],
+        "soft_limit_k": [
+          150.0,
+          150.0,
+          150.0,
+          100.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        "joint_torque_clamp": [
+          40.0,
+          40.0,
+          24.0,
+          24.0,
+          8.0,
+          8.0,
+          8.0
+        ],
+        "motor_speed_max": [
+          8.3776,
+          8.3776,
+          8.3776,
+          26.7035,
+          26.7035,
+          26.7035,
+          26.7035
+        ],
+        "motor_speed_safety": [
+          8.3776,
+          8.3776,
+          8.3776,
+          26.7035,
+          26.7035,
+          26.7035,
+          26.7035
+        ],
+        "motor_torque_max": [
+          63.0,
+          63.0,
+          36.75,
+          6.9,
+          6.9,
+          6.9,
+          6.9
+        ],
+        "motor_current_max": [
+          20.0,
+          20.0,
+          20.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0
+        ]
+      },
+      "joint_map": {
+        "joint_drive_types": [
+          "direct",
+          "direct",
+          "direct",
+          "diff_com",
+          "diff_dif",
+          "diff_com",
+          "diff_dif"
+        ],
+        "joint_motor_ids_a": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          5,
+          5
+        ],
+        "joint_motor_ids_b": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          6,
+          6
+        ],
+        "joint_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          -0.5,
+          1.0,
+          1.0
+        ],
+        "motor_drive_types": [
+          "norm",
+          "norm",
+          "norm",
+          "pos",
+          "neg",
+          "pos",
+          "neg"
+        ],
+        "motor_joint_ids_a": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          5,
+          5
+        ],
+        "motor_joint_ids_b": [
+          0,
+          1,
+          2,
+          4,
+          4,
+          6,
+          6
+        ],
+        "motor_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "motor_types": [
+          "isvd88c",
+          "isvd88c",
+          "isvd88c",
+          "isvd57c",
+          "isvd57c",
+          "isvd57c",
+          "isvd57c"
+        ],
+        "motor_directions": [
+          1,
+          -1,
+          -1,
+          -1,
+          1,
+          1,
+          -1
+        ],
+        "gear_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cable_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          2.34375,
+          2.34375,
+          1.0,
+          1.0
+        ],
+        "torque_constants": [
+          1.09,
+          1.09,
+          1.09,
+          1.48,
+          1.48,
+          1.48,
+          1.48
+        ]
+      },
+      "joint_command_interpolator": {
+        "enabled": true,
+        "lookahead": "predict",
+        "first_segment": "quintic",
+        "zero_end_velocity": false,
+        "nominal_command_period_s": 0.02,
+        "segment_period_scale": 1.5,
+        "max_segment_period_s": 0.2,
+        "end_of_segment_decay_s": 0.05,
+        "max_velocity": 10.0,
+        "max_acceleration": 30.0
+      },
+      "runtime": {
+        "trajectory_vmax": 3.0,
+        "trajectory_amax": 9.0,
+        "max_command_error_deg_by_axis": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "max_command_hold_deg_by_axis": [
+          20,
+          20,
+          20,
+          20,
+          30,
+          30,
+          30
+        ],
+        "max_command_catch_up_deg_s_by_axis": [
+          120,
+          120,
+          180,
+          180,
+          360,
+          360,
+          360
+        ]
+      },
+      "load_inertia": {
+        "m": 1.2,
+        "com_x": 0.0,
+        "com_y": 0.0,
+        "com_z": 0.05,
+        "Ixx": 0.0,
+        "Ixy": 0.0,
+        "Ixz": 0.0,
+        "Iyy": 0.0,
+        "Iyz": 0.0,
+        "Izz": 0.0
+      }
+    }
+  ],
+  "body": {
+    "motor_signs": [
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "joint_position_min_deg": [
+      0.0,
+      -140.0,
+      -30.0,
+      -30.0,
+      -180.0,
+      -90.0,
+      -30.0,
+      -30.0
+    ],
+    "joint_position_max_deg": [
+      85.0,
+      0.0,
+      120.0,
+      30.0,
+      180.0,
+      90.0,
+      30.0,
+      50.0
+    ],
+    "max_command_error_deg_by_axis": [
+      2,
+      2,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5
+    ],
+    "max_command_hold_deg_by_axis": [
+      6,
+      6,
+      12,
+      12,
+      12,
+      15,
+      15,
+      15
+    ],
+    "max_command_catch_up_deg_s_by_axis": [
+      60,
+      60,
+      60,
+      60,
+      60,
+      90,
+      90,
+      90
+    ],
+    "joint_command_interpolator": {
+      "enabled": true,
+      "lookahead": "predict",
+      "first_segment": "quintic",
+      "zero_end_velocity": false,
+      "nominal_command_period_s": 0.02,
+      "segment_period_scale": 1.5,
+      "max_segment_period_s": 0.2,
+      "end_of_segment_decay_s": 0.05,
+      "max_velocity": 60.0,
+      "max_acceleration": 120.0
+    },
+    "trajectory_vmax": 1.0,
+    "trajectory_amax": 2.0,
+    "parallel_waist": {
+      "lax": 36.5,
+      "lay": 0.0,
+      "laz": 38.0,
+      "l4": 102.5,
+      "lc": 46.5,
+      "ll": 104.073,
+      "lb": 19.0,
+      "elbow": -1,
+      "theta1_sign": -1.0,
+      "theta2_sign": 1.0,
+      "qp_min_deg": -30.0,
+      "qp_max_deg": 120.0,
+      "qr_min_deg": -30.0,
+      "qr_max_deg": 30.0,
+      "gravity_model": {
+        "enabled": true,
+        "apply_joint_ff": true,
+        "joint_ff_max_nm": 80.0,
+        "apply_neck_ff": false,
+        "neck_ff_max_nm": 5.0,
+        "require_arm_state": true,
+        "arm_state_stale_ms": 200.0,
+        "gravity_base_mps2": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "left_payload": {
+          "mass_kg": 0.0,
+          "com_arm7_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "right_payload": {
+          "mass_kg": 0.0,
+          "com_arm7_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "hands": {
+    "joint_command_max_step_deg": 0
+  }
+}

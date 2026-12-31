@@ -1,0 +1,49 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# @package _global_
+# GrimoArena, track mobile_tactile: one multi-task TouchWAM fine-tune over all 24 tasks (Bench2Dex
+# phase-2 recipe, native 30 Hz touch, so no tactile clock migration). Data: dataloader/d01_grimo24.yaml.
+# sharpa_policy_zoo.touchwam.train composes it on top of TouchWAM's own configs (the pinned checkout's configs/).
+defaults:
+  - /touchwam/posttrain
+  - override /dataloader: d01_grimo24
+  - _self_
+
+training:
+  # Native global batch 8 x 48 = 384; on 4 nodes x 8 GPUs that is 12 per GPU, so the number of GPUs only changes the speed.
+  batch_size: 12
+  gradient_accumulation_steps: 1
+  dataset_num_workers: 10
+  dataloader_prefetch_factor: 4
+  learning_rate: 5.0e-05
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  lr_min_ratio: 0.01
+  num_epochs: null
+  # ~5 epochs over the 2,585,500 windows at global 384 (the OpenWAM D01 baseline trained 5 epochs).
+  max_steps: 34000
+  save_steps: 5000
+  save_at_steps: []
+  save_full_states_for_resume: true
+  keep_last_k_ckpts: -1
+  keep_last_k_full_states: 1
+  log_flush_every: 2
+  step_timing:
+    record_steps: 200
+  video_encode_first: true
+  action_block_fusion: true
+  rope_impl: fp32
+  pinned_input_h2d: true
+  # 48 GB peak at 12 per GPU without recompute: ~22% faster per step than the default 20 checkpointed layers.
+  use_gradient_checkpointing: false
+  # Separate tactile LR and L2 gradient clip for long-horizon fine-tune stability (as Bench2Dex phase 2).
+  tactile_lr: 1.0e-05
+  tactile_max_grad_norm: 0.3
+
+model:
+  architecture:
+    tactile:
+      fps: 30

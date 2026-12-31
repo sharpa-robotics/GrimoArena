@@ -1,0 +1,9 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+interface:
+  display_name: "agentic-trajectory-gen"
+  short_description: "Generate, verify and replay object manipulation trajectories with real contact through the D01 Agent"
+  default_prompt: "Use $agentic-trajectory-gen to generate and retest several manipulation trajectories in the given scene. Send only control targets to the robot and apply no external force to objects."

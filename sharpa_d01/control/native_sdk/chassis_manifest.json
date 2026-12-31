@@ -1,0 +1,14 @@
+{
+  "abi": 1,
+  "version": "0.1.0",
+  "cuda": {
+    "ptx_arch": "compute_75",
+    "toolkit": "13.0"
+  },
+  "files": {
+    "chassis.py": "a4050fdeec222f000464a3ac762e564398e452c690f677af01523010736fc7a2",
+    "chassis_ha12.json": "7469736680021055ae492228531a4e861cb733dae2bf30f6b74efbd088d1b31f",
+    "libsharpa_chassis_cpu.so": "aa9e7c554cc29537df9cf4bae49d044b8b421966c69ab4f4ed54b6225131d2ef",
+    "libsharpa_chassis_cuda.so": "8ecf4d85e55c1833b2a63c6ad49a08539b587666b6b0c521c9bebebdeb83774e"
+  }
+}

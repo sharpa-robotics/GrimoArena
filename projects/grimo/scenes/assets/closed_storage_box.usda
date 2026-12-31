@@ -1,0 +1,30 @@
+#usda 1.0
+(
+    defaultPrim = "ClosedStorageBox"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "ClosedStorageBox" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.3
+
+    def Xform "Box" (
+        delete apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        prepend references = @../../../../sharpa_d01/assets/real2sim_kosmo/room.usda@</Room/floor_storage_box>
+    )
+    {
+        uniform token[] xformOpOrder = []
+    }
+
+    def Xform "Lid" (
+        delete apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        prepend references = @../../../../sharpa_d01/assets/real2sim_kosmo/source/assets/shelf_storage_box_lid.usdz@
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0.1223)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}

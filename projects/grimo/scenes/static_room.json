@@ -1,0 +1,63 @@
+{
+  "viewer": {
+    "eye": [
+      5.35,
+      1.95,
+      2.15
+    ],
+    "lookat": [
+      1.95,
+      0.0,
+      0.65
+    ]
+  },
+  "robot": {
+    "t_E_B": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "q_E_B": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "assets": [
+    {
+      "name": "real2sim",
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/room.usda",
+      "type": "static",
+      "enabled": true,
+      "t_E_O": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_E_O": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "collision_approximation": "convexHull",
+      "viewer_source_usd": false,
+      "preserve_lights": true
+    }
+  ],
+  "light": {
+    "enabled": true,
+    "intensity": 1500,
+    "color": [
+      0.75,
+      0.75,
+      0.75
+    ]
+  }
+}

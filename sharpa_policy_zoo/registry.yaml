@@ -1,0 +1,223 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Benchmark policies and how sharpa_bench.launch builds, trains and serves each one; the list follows the
+# benchmark's leaderboard.
+#
+#   env         environment definition directory under sharpa_policy_zoo/ (default: the policy's own); it holds
+#               setup_env.sh and the files it reads (pyproject.toml, uv.lock, requirements.txt)
+#   pretrained  directory under $SHARPA_BENCH_ROOT/pretrained
+#   train       command run in the run's source snapshot. Placeholders: {torchrun} (the environment's torchrun with
+#               this job's node and GPU arguments), {python}, {out} (<run_dir>/train, the policy's own outputs),
+#               {run_dir}, {manifest}, {data_root}, {track}, {pretrained}, {pretrained_root}, {upstream} (the upstream
+#               checkout built into the environment) and {gpus} (GPUs per node). The environment holds NUM_GPUS
+#               (GPUs of the whole job) and TORCHRUN (the {torchrun} command as one string).
+#   prepare     optional command with the same placeholders except {torchrun}, run once on the first node before
+#               training; the other nodes wait for it
+#   serve       policy server command for a trained run
+#   smoke       settings of `sharpa_bench.launch smoke`: gpus, train_args (appended to train to make the run short),
+#               environment (extra variables of the run) and serve (server command for the short run, with {python},
+#               {out}, {run_dir}, {track} and {port}; defaults to serve). Without a usable serve command the smoke
+#               check stops after training.
+policies:
+  replay:
+    category: check
+    tracks: [core, mobile, mobile_tactile, mobile_stereo, mobile_stereo_tactile]
+    status: ready
+    serve: .venv/bin/python -m sharpa_policy_zoo.replay.model --episode <session>/recording.hdf5 --port 8000
+  act:
+    category: IL
+    tracks: [core, mobile, mobile_tactile]
+    status: ready
+    train: "{torchrun} -m sharpa_policy_zoo.act.train --manifest {manifest} --data_root {data_root} --track {track} --out {out}"
+    serve: "{python} -m sharpa_policy_zoo.act.policy_model --run_dir {out} --port {port}"
+    smoke: {gpus: 1, train_args: "--epochs 20 --batch_size 8 --save_every 20 --val_every 10 --log_every 10"}
+  dp:
+    category: IL
+    tracks: [core, mobile, mobile_tactile]
+    status: ready
+    train: "{torchrun} -m sharpa_policy_zoo.dp.train --manifest {manifest} --data_root {data_root} --track {track} --out {out}"
+    serve: "{python} -m sharpa_policy_zoo.dp.policy_model --run_dir {out} --port {port}"
+    smoke: {gpus: 1, train_args: "--steps 40 --save_every 40 --val_every 20 --val_batches 2 --log_every 5"}
+  pi0:
+    category: VLA
+    tracks: [core, mobile, mobile_tactile]
+    status: ready
+    pretrained: pi0_base_pytorch
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.pi0.train --run_config sharpa_policy_zoo/pi0/configs/{track}.json
+      --manifest {manifest} --data_root {data_root} --run_dir {out} --pretrained {pretrained}
+    serve: "{python} -m sharpa_policy_zoo.pi0.policy_model --run_dir {out} --port {port}"
+    smoke: {gpus: 4, train_args: "--steps 20 --batch_size 8 --save_interval 20 --log_interval 5"}
+  # pi0.5 reuses the pi0 environment and training code; sharpa_policy_zoo/pi05 holds its configs and entry points.
+  pi05:
+    category: VLA
+    tracks: [core, mobile, mobile_tactile]
+    status: ready
+    env: pi0
+    pretrained: pi05_base_pytorch
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.pi05.train --run_config sharpa_policy_zoo/pi05/configs/{track}.json
+      --manifest {manifest} --data_root {data_root} --run_dir {out} --pretrained {pretrained}
+    serve: "{python} -m sharpa_policy_zoo.pi05.policy_model --run_dir {out} --port {port}"
+    smoke: {gpus: 4, train_args: "--steps 20 --batch_size 8 --save_interval 20 --log_interval 5"}
+  # GR00T trains on a LeRobot copy of the training sessions, written into the run directory first.
+  gr00t_n1_7:
+    category: VLA
+    tracks: [core, mobile, mobile_tactile]
+    status: ready
+    env: gr00t_n17
+    pretrained: gr00t_n17_3b
+    prepare: >-
+      {python} -m sharpa_policy_zoo.gr00t_n17.convert_dataset --manifest {manifest} --data_root {data_root}
+      --track {track} --out {run_dir}/dataset --gr00t_src {upstream}
+    train: "bash sharpa_policy_zoo/gr00t_n17/train.sh {track} {run_dir}/dataset {pretrained} {out}"
+    serve: >-
+      {python} -m sharpa_policy_zoo.gr00t_n17.policy_model --checkpoint_dir {out}/checkpoint-<step>
+      --track {track} --port {port}
+    smoke:
+      gpus: 4
+      environment: {MAX_STEPS: 20, SAVE_STEPS: 20, GLOBAL_BATCH_SIZE: 16}
+      serve: >-
+        {python} -m sharpa_policy_zoo.gr00t_n17.policy_model --checkpoint_dir {out}/checkpoint-20
+        --track {track} --port {port}
+  # DM0.5 (OpenDM); the 32-wide action projections of the pretrained model are re-initialized at 72.
+  dm05:
+    category: VLA
+    tracks: [core, mobile, mobile_tactile]
+    status: ready
+    pretrained: dm05
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.dm05.train --run_config sharpa_policy_zoo/dm05/configs/{track}.json
+      --manifest {manifest} --data_root {data_root} --run_dir {out} --pretrained {pretrained}
+    serve: "{python} -m sharpa_policy_zoo.dm05.policy_model --run_dir {out} --port {port}"
+    # Batch 16 fills an 80 GB GPU; 8 leaves headroom.
+    smoke: {gpus: 4, train_args: "--steps 20 --batch_size 8 --save_interval 20"}
+  # LingBot-VLA trained by its own script and real-robot recipe; D01 fits its 75-wide unified layout, so no weight
+  # is re-initialized. Training samples, statistics and serving match the official code bit for bit (8 x A800).
+  lingbot_vla:
+    category: VLA
+    tracks: [core, mobile]
+    status: ready
+    pretrained: lingbot-vla-4b
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.lingbot_vla.train --run_config sharpa_policy_zoo/lingbot_vla/configs/{track}.json
+      --manifest {manifest} --data_root {data_root} --run_dir {out} --pretrained {pretrained}
+      --tokenizer {pretrained_root}/Qwen2.5-VL-3B-Instruct
+    serve: "{python} -m sharpa_policy_zoo.lingbot_vla.policy_model --run_dir {out} --port {port}"
+    smoke: {gpus: 4, train_args: "--max_steps 20 --global_batch_size 16 --micro_batch_size 4 --save_steps 20"}
+  # MolmoAct2 trained by its own launcher and full fine-tuning recipe, with the H5 sessions presented as a LeRobot
+  # dataset; the action expert's 32-wide layers are widened to 66. Serving needs export_checkpoint (HF format).
+  # Training samples, exported statistics and serving match the official code (8 x A800).
+  molmoact2:
+    category: VLA
+    tracks: [core, mobile]
+    status: ready
+    pretrained: MolmoAct2
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.molmoact2.train --run_config sharpa_policy_zoo/molmoact2/configs/{track}.json
+      --manifest {manifest} --data_root {data_root} --run_dir {out} --pretrained {pretrained}
+    serve: "{python} -m sharpa_policy_zoo.molmoact2.policy_model --run_dir <export_dir> --port {port}"
+    smoke:
+      gpus: 4
+      train_args: "--max_duration 20 --global_batch_size 8 --device_batch_size 2 --save_interval 20"
+      serve: ""
+  fastwam:
+    category: WAM
+    tracks: [core, mobile]
+    status: ready
+    pretrained: fastwam_wan22_d01
+    prepare: >-
+      {python} -m sharpa_policy_zoo.fastwam.workflow prepare --manifest {manifest} --data-root {data_root}
+      --track {track} --weights-root {pretrained} --out {run_dir}/prepared --derived {run_dir}/derived
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.fastwam.train --prepared {run_dir}/prepared --derived {run_dir}/derived
+      --weights-root {pretrained} --track {track} --out {out}
+    serve: "{python} -m sharpa_policy_zoo.fastwam.policy_model --run-dir {out} --port {port}"
+    smoke: {gpus: 4, train_args: "--steps 2 --grad-accum 2 --save-every 2 --eval-every 0"}
+  # Phoenix-MWA mobile69 adapter in sharpa_policy_zoo/phoenix_d01 (own environment, see its README). Training is a
+  # staged, hash-bound workflow (prepare, initialize, prompt features, plan, train) not driven by sharpa_bench.launch.
+  phoenix:
+    category: WAM
+    tracks: [mobile]
+    status: ready
+    serve: >-
+      {python} -m phoenix_d01.server --export <export_dir> --upstream-root <upstream_dir>
+      --text-features <text_features_dir> --port {port}
+  # TouchWAM (Wan2.2-TI2V-5B video DiT + action DiT + tactile stream) fine-tuned by its own trainer with the
+  # Bench2Dex phase-2 recipe; it sees the fingertip gray tacmaps of mobile_tactile. prepare freezes the joint data
+  # (EpisodeReader), fits the statistics and builds the UMT5 text cache (one GPU) in the run directory. Serving
+  # needs export_checkpoint: checkpoints/<step>/ with the tactile encoder link and the prompt cache.
+  touchwam:
+    category: WAM
+    tracks: [mobile_tactile]
+    status: ready
+    pretrained: TouchWAM-Pretrain
+    prepare: >-
+      {python} -m sharpa_policy_zoo.touchwam.prepare --manifest {manifest} --data_root {data_root}
+      --run_dir {run_dir} --pretrained {pretrained} --track {track}
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.touchwam.train --track {track} --run_dir {run_dir} --out {out}
+      --pretrained {pretrained}
+    serve: "{python} -m sharpa_policy_zoo.touchwam.policy_model --run_dir {out} --step <step> --port {port}"
+  # FTP-1 (vision-tactile-action, openpi-based) on the mobile_tactile track: TacMap grayscale images as SharpaWave touch
+  # input. Own environment (setup_env.sh pins ftp1-policy 89fa681 plus a D01 patch); training is staged (convert_dataset,
+  # train.sh norm, train.sh train) and not driven by sharpa_bench.launch, see sharpa_policy_zoo/ftp1/README.md.
+  ftp1:
+    category: VLA
+    tracks: [mobile_tactile]
+    status: ready
+    serve: "{python} -m sharpa_policy_zoo.ftp1.policy_model --run_dir {out} --step <step> --port {port}"
+  # OpenWAM, plus two tactile encoders that read deform3: train on mobile with `-- --tactile-encoder cnn` or
+  # `-- --tactile-encoder cnn_lingbot --lingbot-source <dir> --lingbot-bundle <dir>`; their exports serve
+  # mobile_tactile (see openwam/README.md).
+  openwam:
+    category: WAM
+    tracks: [core, mobile]
+    status: ready
+    pretrained: OpenWAM-Alpha-Pretrain-Foundation-Model
+    prepare: >-
+      {python} -m sharpa_policy_zoo.openwam.preprocess --manifest {manifest} --data-root {data_root}
+      --config sharpa_policy_zoo/openwam/configs/{track}.json --weights-dir {pretrained}
+      --cache-dir {run_dir}/prepared
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.openwam.train --config sharpa_policy_zoo/openwam/configs/{track}.json
+      --weights-dir {pretrained} --cache-dir {run_dir}/prepared --run-dir {out}
+    serve: "{python} -m sharpa_policy_zoo.openwam.policy_model --run-dir <export_dir> --port {port}"
+  # InternW0-Delta post-trained from InternW0-Delta-Base with the RoboDojo recipe at global batch 256; serves 10 of
+  # the 32 predicted steps per request.
+  internw0_delta:
+    category: WAM
+    tracks: [core, mobile]
+    status: ready
+    pretrained: internw0_delta_d01
+    prepare: >-
+      {python} -m sharpa_policy_zoo.internw0_delta.prepare --manifest {manifest} --data-root {data_root}
+      --track {track} --weights-root {pretrained} --upstream {upstream} --out {run_dir}/prepared
+    train: >-
+      {torchrun} -m sharpa_policy_zoo.internw0_delta.train --prepared {run_dir}/prepared
+      --weights-root {pretrained} --upstream {upstream} --out {out}
+    serve: >-
+      {python} -m sharpa_policy_zoo.internw0_delta.export_checkpoint --run-dir {out} &&
+      {python} -m sharpa_policy_zoo.internw0_delta.policy_model --run-dir {out}/final --weights-root {pretrained}
+      --upstream {upstream} --port {port}
+  aspire:
+    category: Agent
+    env: agent_program
+    tracks: [core, mobile, mobile_stereo, mobile_stereo_tactile]
+    status: experimental
+    serve: "{python} -m sharpa_policy_zoo.aspire.policy_model --artifact {out} --upstream {upstream}/aspire --port {port}"
+  rax:
+    category: Agent
+    env: agent_program
+    tracks: [core, mobile, mobile_stereo, mobile_stereo_tactile]
+    status: experimental
+    serve: "{python} -m sharpa_policy_zoo.rax.policy_model --artifact {out} --upstream {upstream}/rax --port {port}"
+  rua:
+    category: Agent
+    env: agent_program
+    tracks: [mobile_stereo, mobile_stereo_tactile]
+    status: experimental
+    serve: "{python} -m sharpa_policy_zoo.rua.client --log {run_dir}/rua-{port}.jsonl {python} -u -m sharpa_policy_zoo.rua.policy_model --port {port}"

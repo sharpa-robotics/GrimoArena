@@ -1,0 +1,13 @@
+{
+  "assets": [
+    {
+      "name": "ground",
+      "usd_path": "ground.usda",
+      "type": "static",
+      "t_E_O": [0, 0, 0],
+      "q_E_O": [1, 0, 0, 0],
+      "collision_approximation": "boundingCube"
+    }
+  ],
+  "light": {"enabled": false}
+}

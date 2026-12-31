@@ -1,0 +1,9 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+interface:
+  display_name: "evaluate-d01-policy"
+  short_description: "Evaluate a D01 policy server in closed loop on the Grimo tasks under the public evaluation setting, and report success rates and stage scores"
+  default_prompt: "Use $evaluate-d01-policy to evaluate the core-track policy on port 8000. First do a dry run on T10 with the replay policy. Then evaluate conditions A, B and C of grimo24_v1 and write the report."

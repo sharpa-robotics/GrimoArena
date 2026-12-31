@@ -1,0 +1,30 @@
+# Isolated environment for training and serving pi0 on the D01 benchmark.
+# Run from the repository root with PYTHONPATH=. so that sharpa_policy_protocol and
+# sharpa_policy_zoo are importable; see sharpa_policy_zoo/README.md.
+
+[project]
+name = "sharpa-policy-zoo-pi0"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "openpi",
+    "openpi-client",
+    "h5py>=3.8",
+    "msgpack>=1.0",
+    "websockets>=14.0",
+    "pillow>=11.0",
+]
+
+[tool.uv]
+package = false
+# Same overrides as openpi's own pyproject.
+override-dependencies = ["ml-dtypes==0.4.1", "tensorstore==0.1.74"]
+# A git dependency does not bring openpi's uv.lock; keep the versions it locks where newer releases
+# require NumPy 2, which openpi excludes.
+constraint-dependencies = ["pyarrow==20.0.0", "datasets==3.6.0"]
+
+[tool.uv.sources]
+# openpi, openpi-client and the conversion script in convert_base_weights.sh all use this commit.
+openpi = { git = "https://github.com/Physical-Intelligence/openpi", rev = "c23745b5ad24e98f66967ea795a07b2588ed6c79" }
+openpi-client = { git = "https://github.com/Physical-Intelligence/openpi", rev = "c23745b5ad24e98f66967ea795a07b2588ed6c79", subdirectory = "packages/openpi-client" }
+lerobot = { git = "https://github.com/huggingface/lerobot", rev = "0cf864870cf29f4738d3ade893e6fd13fbd7cdb5" }

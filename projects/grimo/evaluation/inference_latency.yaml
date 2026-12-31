@@ -1,0 +1,28 @@
+# Copyright (c) 2026, The Isaac Lab Arena Project Developers (https://github.com/isaac-sim/IsaacLab-Arena/blob/main/CONTRIBUTORS.md).
+# All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Inference latency of each policy in seconds, by the policy name in run.json. With INFERENCE_LATENCY_S=auto,
+# eval_checkpoint.sh keeps the simulation running for this long before every action chunk; at 30 Hz the robot holds its
+# last targets (its start pose before an episode's first chunk) for ceil(latency * 30) control steps. The values are
+# fixed, so results do not depend on the GPU or load of an evaluation. By default the simulation pauses instead.
+#
+# Measured for one environment with the PolicyServer on one GeForce RTX 4090: the median time from sending the
+# observation to receiving the chunk (inference_latency_s of sharpa_bench.offline_eval). Measure a policy again when its
+# weights format, denoising steps or attention backend change; the executed part of the chunk does not matter.
+policies:
+  act: 0.030
+  dm05: 0.543
+  dp: 0.277
+  fastwam: 0.374
+  ftp1: 0.226
+  gr00t_n1_7: 0.106
+  internw0_delta: 0.872
+  lingbot_vla: 0.157
+  molmoact2: 0.359
+  openwam: 0.749
+  phoenix: 1.245
+  pi0: 0.164
+  pi05: 0.192
+  touchwam: 0.622

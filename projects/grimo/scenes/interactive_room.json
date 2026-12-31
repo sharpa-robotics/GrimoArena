@@ -1,0 +1,283 @@
+{
+  "viewer": {"eye": [5.35, 1.95, 2.15], "lookat": [1.95, 0.0, 0.65]},
+  "robot": {"t_E_B": [0.0, 0.0, 0.002], "q_E_B": [1.0, 0.0, 0.0, 0.0]},
+  "assets": [
+    {
+      "name": "low_collision_room",
+      "usd_path": "../../../sharpa_d01/assets/real2sim_kosmo/room.usda",
+      "type": "background",
+      "t_E_O": [0.0, 0.0, 0.0],
+      "q_E_O": [1.0, 0.0, 0.0, 0.0],
+      "collision_approximation": "convexHull",
+      "viewer_source_usd": false,
+      "preserve_lights": true
+    },
+    {
+      "name": "cabinet_middle",
+      "type": "articulation",
+      "initial_joint_positions": {
+        "HingeL": 0.0,
+        "HingeR": 1.5707963267948966
+      },
+      "t_E_O": [1.580154485, -0.969054544, 0.0],
+      "q_E_O": [-0.7068918247, 0.0, 0.0, 0.7073216724],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_middle"
+    },
+    {
+      "name": "cabinet_left",
+      "type": "articulation",
+      "t_E_O": [1.580195454, 0.251703417, 3e-08],
+      "q_E_O": [-0.7069840167, 0.0, 0.0, 0.7072295244],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_left"
+    },
+    {
+      "name": "cabinet_right",
+      "type": "articulation",
+      "t_E_O": [1.580036205, -2.194912696, -1.49e-07],
+      "q_E_O": [-0.706926112, 0.0, 0.0, 0.7072874042],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "cabinet_right"
+    },
+    {
+      "name": "mini_fridge",
+      "type": "articulation",
+      "t_E_O": [1.580523872, 0.565169013, 0.850462089],
+      "q_E_O": [0.7071067933, 0.0, 0.0, -0.7071067691],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "mini_fridge"
+    },
+    {
+      "name": "counter_blue_bowl",
+      "type": "rigid",
+      "t_E_O": [1.406099701, -0.022882575, 0.851026237],
+      "q_E_O": [0.7083199133, 0.0056933118, -0.0005833515, 0.7058683634],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_blue_bowl"
+    },
+    {
+      "name": "counter_white_bowl",
+      "type": "rigid",
+      "t_E_O": [1.435547018, -0.275440054, 0.850607735],
+      "q_E_O": [0.4800522111, 0.0030006161, 0.0002157926, 0.8772347601],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_white_bowl"
+    },
+    {
+      "name": "counter_pink_plate",
+      "type": "rigid",
+      "t_E_O": [1.622693129, 0.012512836, 0.861631795],
+      "q_E_O": [0.7075295187, -1.477e-07, -2.035e-07, 0.7066837908],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "counter_pink_plate"
+    },
+    {
+      "name": "rack_blue_plate",
+      "type": "rigid",
+      "t_E_O": [1.607220912, -0.551393831, 0.96381715],
+      "q_E_O": [0.6916805166, -0.0894138663, -0.0362742729, 0.7157285802],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "rack_blue_plate"
+    },
+    {
+      "name": "frying_pan",
+      "type": "visual",
+      "t_E_O": [1.481452055, -1.721631732, 0.861705107],
+      "q_E_O": [0.7071067812, 0.0, 0.0, 0.7071067812],
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/Legacy/frying_pan"
+    },
+    {
+      "name": "dish_rack",
+      "type": "rigid",
+      "t_E_O": [1.575989584, -0.550291452, 0.852169936],
+      "q_E_O": [0.7042716069, 0.0, 0.0, 0.709930633],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/dish_rack/Asset"
+    },
+    {
+      "name": "hanger_1",
+      "type": "rigid",
+      "t_E_O": [0.086459768, 5.246914935, 0.623793527],
+      "q_E_O": [0.4975368083, 0.491298623, 0.5114655616, 0.499485502],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanger_1"
+    },
+    {
+      "name": "hanger_2",
+      "type": "rigid",
+      "t_E_O": [1.140322232, 5.517236805, 1.537334204],
+      "q_E_O": [0.6005535258, 0.0084525319, 0.0031211306, 0.7995337866],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanger_2"
+    },
+    {
+      "name": "serving_tray",
+      "type": "rigid",
+      "t_E_O": [1.532563032, -2.513924513, 0.849556673],
+      "q_E_O": [0.7178111221, -0.0030551531, -0.0001666592, 0.6962311623],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "serving_tray"
+    },
+    {
+      "name": "hanging_frying_pan",
+      "type": "rigid",
+      "t_E_O": [1.669257188, -1.263262594, 0.099786639],
+      "q_E_O": [0.7185137739, 0.0391300693, -0.0123854512, -0.6943006518],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "hanging_frying_pan"
+    },
+    {
+      "name": "pink_cup",
+      "type": "rigid",
+      "t_E_O": [-0.657082083, -2.225888038, 0.75933929],
+      "q_E_O": [0.7068670387, 4.57407e-05, 4.70213e-05, 0.7073464394],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "pink_cup"
+    },
+    {
+      "name": "blue_cup",
+      "type": "rigid",
+      "t_E_O": [-1.127508736, -2.749491119, 0.758274218],
+      "q_E_O": [0.7071067933, 0.0, 0.0, 0.7071067691],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "blue_cup"
+    },
+    {
+      "name": "tree_red_mug",
+      "type": "rigid",
+      "t_E_O": [-1.020391679, -1.537833238, 0.980458923],
+      "q_E_O": [-0.1129818074, -0.6495025963, -0.0108331185, 0.7518404965],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tree_red_mug"
+    },
+    {
+      "name": "tree_white_mug",
+      "type": "rigid",
+      "t_E_O": [-1.028046584, -1.544454122, 0.807455548],
+      "q_E_O": [-0.1915557904, -0.6047603412, -0.1014365243, 0.7663432263],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tree_white_mug"
+    },
+    {
+      "name": "tray_white_mug",
+      "type": "rigid",
+      "t_E_O": [1.341319317, -2.167961383, 0.853532255],
+      "q_E_O": [0.8078162531, 6.71149e-05, -7.3059e-06, 0.5894343871],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "tray_white_mug"
+    },
+    {
+      "name": "floor_storage_box",
+      "type": "rigid",
+      "t_E_O": [-0.859999996, 5.059999046, 0.002200004],
+      "q_E_O": [0.7067516835, 0.0, 0.0, 0.7074617006],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "floor_storage_box"
+    },
+    {
+      "name": "floor_storage_box_lid",
+      "type": "rigid",
+      "t_E_O": [-0.859999996, 5.059999046, 0.123937981],
+      "q_E_O": [0.7067516835, 0.0, 0.0, 0.7074617006],
+      "collision_approximation": "convexHull",
+      "parent_id": "low_collision_room",
+      "prim_path": "floor_storage_box_lid"
+    },
+    {
+      "name": "shelf_storage_box",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "shelf_storage_box"
+    },
+    {
+      "name": "shelf_storage_box_lid",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "shelf_storage_box_lid"
+    },
+    {
+      "name": "kettle",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle/Asset"
+    },
+    {
+      "name": "kettle_power_base",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle_power_base/Asset"
+    },
+    {
+      "name": "kettle_lid",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kettle_lid/Asset"
+    },
+    {
+      "name": "bedside_table",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/bedside_table/Asset"
+    },
+    {
+      "name": "lamp_stand",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "lamp_stand"
+    },
+    {
+      "name": "light_bulb",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "light_bulb"
+    },
+    {
+      "name": "bedside_metal_box",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "bedside_metal_box"
+    },
+    {
+      "name": "scissors",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/scissors/Asset"
+    },
+    {
+      "name": "kitchen_tongs",
+      "type": "static",
+      "parent_id": "low_collision_room",
+      "prim_path": "Background/kitchen_tongs/Asset"
+    }
+  ],
+  "light": {
+    "enabled": true,
+    "intensity": 1500,
+    "color": [
+      0.75,
+      0.75,
+      0.75
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# The large files (robot, room and object models, images of the docs) are hosted on Hugging Face.
+[lfs]
+	url = https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena-assets.git/info/lfs

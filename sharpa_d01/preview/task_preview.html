@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D01 Task Preview</title>
+<style>
+:root {
+  color-scheme: light;
+  --ground: #f3f5f9;
+  --panel: #fff;
+  --subtle: #f7f9fc;
+  --ink: #141f36;
+  --label: #41516a;
+  --muted: #66748a;
+  --line: #e3e8f0;
+  --edge: #d5dce7;
+  --primary: #345bea;
+  --action: #3259e5;
+  --tint: #eef3ff;
+  --active: #f2f6ff;
+  --ok: #09825d;
+  --success: #e7f8f1;
+  --warn: #b55b11;
+  --error: #b73744;
+  --shadow: 0 3px 9px rgba(23,39,80,.025), 0 1px 2px rgba(23,39,80,.03);
+  --mono: "SFMono-Regular", "Cascadia Code", "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #10151f;
+    --panel: #19212e;
+    --subtle: #1e2837;
+    --ink: #eff4ff;
+    --label: #c6d3e7;
+    --muted: #a0afc7;
+    --line: #2c384b;
+    --edge: #3c4960;
+    --primary: #91aeff;
+    --tint: #24365b;
+    --active: #202f4c;
+    --ok: #6adeb8;
+    --success: #163c36;
+    --warn: #ffbe6a;
+    --error: #ff939b;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, p, ol { margin: 0; }
+h1 { font-size: clamp(23px, 1.85vw, 30px); line-height: 1.35; letter-spacing: -.03em; overflow-wrap: anywhere; }
+h2 { font-size: 17px; letter-spacing: -.015em; font-weight: 650; }
+h3 { font-size: 15px; font-weight: 650; }
+:lang(zh-CN) h1, :lang(zh-CN) h2 { letter-spacing: .005em; }
+svg { flex: none; }
+.icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+button, input { font: inherit; color: inherit; }
+button, summary, input[type=range], input[type=checkbox] { cursor: pointer; }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; color: var(--label); background: none; border: 0; border-radius: 9px; padding: 0; font-weight: 550; transition: background .14s, color .14s, border-color .14s; }
+button:disabled, input:disabled { opacity: .52; cursor: not-allowed; }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #7596fd90; outline-offset: 2px; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+button.primary, button.secondary { min-height: 38px; padding: 0 15px; font-size: 13px; }
+button.primary { color: white; background: var(--action); box-shadow: 0 2px 4px #234ed121; }
+button.primary:enabled:hover { background: #234acb; }
+button.secondary { border: 1px solid var(--edge); background: var(--panel); }
+button.secondary:enabled:hover, button.quiet:enabled:hover { color: var(--primary); background: var(--tint); }
+button.quiet { color: var(--muted); font-size: 13px; padding: 7px 10px; }
+input[type=number], input[type=search] { background: var(--panel); border: 1px solid var(--edge); border-radius: 7px; padding: 5px 8px; min-width: 0; width: 100%; font-size: 13px; }
+input[type=number] { appearance: textfield; font-family: var(--mono); text-align: center; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+input[type=checkbox] { accent-color: var(--action); margin: 0; width: 16px; height: 16px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--subtle); margin: 12px 0 0; padding: 14px 16px; border-radius: 9px; color: var(--label); font: 12px/1.65 var(--mono); }
+.row, .heading, .switch, .eyebrow, .stage-count, .metric, .layout-tools, .asset-heading { display: flex; align-items: center; gap: 10px; }
+.spacer { flex: 1; }
+.subtle, .empty { color: var(--muted); font-size: 13px; }
+.empty { padding: 20px 0; }
+.notice:not(:empty), .log { padding: 10px 0; font-size: 13px; overflow-wrap: anywhere; color: var(--error); }
+.wrap { width: min(1416px, 92%); margin: auto; }
+header { border-bottom: 1px solid var(--line); background: var(--panel); }
+.topbar { height: 68px; gap: 18px; }
+.brand { gap: 10px; font-size: 21px; font-weight: 750; letter-spacing: -.04em; }
+.brand svg { color: var(--primary); width: 32px; }
+.page-title { color: var(--label); border-left: 1px solid var(--edge); padding-left: 18px; font-size: 15px; font-weight: 550; }
+.status { gap: 9px; font-size: 13px; color: var(--label); font-weight: 500; }
+.dot { width: 7px; height: 7px; background: currentColor; border-radius: 100%; flex-shrink: 0; }
+.status .dot { color: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 13%, transparent); }
+.status[data-code=running] .dot { color: #12b67c; }
+.status[data-code=exited] .dot { color: var(--error); }
+main.wrap { display: grid; grid-template-columns: minmax(0,1fr) clamp(390px, 32vw, 474px); gap: 24px; align-items: start; padding: 30px 0 48px; }
+.workspace, aside, #inspector { display: grid; gap: 18px; min-width: 0; }
+.panel { min-width: 0; border-radius: 17px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); }
+.intro { padding: 2px 2px 5px; min-width: 0; container-type: inline-size; }
+.eyebrow { min-height: 27px; gap: 12px; font-weight: 550; font-size: 13px; color: var(--label); }
+#round { color: var(--muted); font-weight: 400; }
+#round:not(:empty)::before { content: ""; margin-right: 12px; display: inline-block; width: 1px; height: 12px; vertical-align: -1px; background: var(--edge); }
+.task-id, .tid { font: 650 13px/1.45 var(--mono); letter-spacing: .03em; color: var(--primary); }
+.task-id { padding: 3px 9px; background: color-mix(in srgb, var(--primary) 10%, var(--ground)); border-radius: 6px; }
+.intro-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; align-items: center; }
+.intro h1 { grid-column: 1; margin-top: 8px; }
+.instruction { grid-column: 1 / -1; margin-top: 6px; color: var(--label); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.intro-body button { grid-area: 1 / 2 / 3 / 3; min-height: 40px; }
+@container (max-width: 600px) {
+  .intro-body { column-gap: 8px; }
+  .intro-body button { grid-row: 1; min-height: 34px; padding: 0 11px; font-size: 12px; }
+  .intro h1 { grid-column: 1 / -1; }
+}
+@container (max-width: 330px) {
+  .intro-body button { grid-area: auto / 1 / auto / -1; margin-top: 10px; justify-self: start; }
+}
+.heading { flex-wrap: wrap; gap: 10px; }
+.heading > .icon { width: 21px; height: 21px; color: var(--primary); }
+.criteria { padding: 22px 24px 0; overflow: hidden; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; background: var(--subtle); color: var(--muted); font-weight: 550; font-size: 12px; padding: 4px 10px; border-radius: 6px; }
+.verdict::before { content: ""; width: 6px; height: 6px; border-radius: 100%; background: currentColor; }
+.verdict[data-state=running] { color: var(--primary); background: var(--tint); }
+.verdict[data-state=success] { color: var(--ok); background: var(--success); }
+.stage-count { gap: 6px; font-size: 13px; color: var(--muted); }
+.stage-count b { color: var(--ink); font-size: 16px; font-weight: 650; }
+.stage-count .completed-count { color: var(--primary); }
+.tracks { display: flex; gap: 6px; margin: 16px 0; }
+.tracks i { height: 4px; border-radius: 2px; flex: 1; background: var(--line); }
+.tracks i[data-state=completed] { background: var(--ok); }
+.tracks i[data-state=active] { background: color-mix(in srgb, var(--primary) 40%, var(--line)); }
+.joint-id { font-size: 12px; gap: 7px; color: var(--muted); margin: 2px 0 14px; overflow-wrap: anywhere; }
+.joint-id code { font: 12px/1.5 var(--mono); color: var(--label); }
+.joint-id .icon { width: 15px; }
+#progress { list-style: none; padding: 0; margin: 0 -10px; }
+.stage { position: relative; }
+.stage summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 15px; gap: 13px; padding: 13px 12px; min-height: 59px; align-items: center; border-radius: 11px; }
+.stage summary:hover, .stage[open] summary { background: var(--subtle); }
+.stage[data-state=active] summary { background: var(--active); }
+.stage-main { display: flex; gap: 8px 16px; align-items: center; overflow-wrap: anywhere; }
+.stage-label { min-width: 29%; flex-shrink: 0; max-width: 48%; font-size: 14px; font-weight: 600; }
+.stage-label small { margin-left: 6px; font-weight: 450; color: var(--muted); }
+.stage:not(.compact) .stage-main { display: grid; gap: 4px; }
+.stage:not(.compact) .stage-label { max-width: 100%; }
+.rule { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; color: var(--label); font-size: 13px; }
+.hold { color: var(--muted); white-space: nowrap; }
+.compact .threshold { min-width: 76px; }
+.hold::before { content: ""; display: inline-block; height: 11px; width: 1px; margin-right: 12px; background: var(--edge); vertical-align: -1px; }
+.number { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ground); font: 600 13px/1 var(--mono); color: var(--muted); }
+.stage[data-state=active] .number { background: var(--action); color: white; box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent); }
+.stage[data-state=completed] .number { background: var(--success); color: var(--ok); }
+.stage[data-state=active] .stage-label, .stage[data-state=active] .stage-state { color: var(--primary); }
+.stage[data-state=completed] .stage-state { color: var(--ok); }
+.stage-state { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.chevron { color: var(--muted); width: 15px; height: 15px; transition: transform .15s; }
+details[open] > summary > .chevron { transform: rotate(180deg); }
+.stage-info { padding: 10px 12px 16px 55px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.stage-info p { color: var(--label); margin-top: 6px; }
+.criteria-note { margin-top: 8px; padding: 16px 0 17px; border-top: 1px solid var(--line); display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); }
+.metric { gap: 7px; }
+.metric .icon { width: 16px; height: 16px; }
+.metric + .metric { border-left: 1px solid var(--line); padding-left: 12px; }
+#score { font-size: 14px; color: var(--ink); font-weight: 650; }
+.layout { padding: 21px 24px; }
+.layout .heading { margin-bottom: 18px; }
+.layout-tools { flex-wrap: wrap; margin-left: auto; gap: 14px; color: var(--label); font-size: 13px; }
+#seed { width: 85px; }
+.switch { gap: 7px; cursor: pointer; }
+.switch input { width: 35px; height: 21px; border-radius: 12px; background: var(--edge); padding: 3px; appearance: none; transition: background .16s; }
+.switch input:checked { background: var(--action); }
+.switch input:before { content: ""; display: block; width: 15px; height: 15px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #1112; transition: transform .16s; }
+.switch input:checked:before { transform: translateX(14px); }
+.range { border-top: 1px solid var(--line); padding: 16px 0 18px; }
+.asset-heading { flex-wrap: wrap; gap: 5px 12px; }
+.asset-heading label { cursor: pointer; font: 600 14px var(--mono); min-width: 0; overflow-wrap: anywhere; }
+.position { margin-left: auto; font-size: 12px; }
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; margin-top: 13px; }
+.axis { min-width: 0; }
+.axis-name { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; color: var(--label); font-weight: 550; }
+.axis-name span { color: var(--muted); font-weight: 400; }
+.bounds { display: grid; grid-template-columns: 1fr 13px 1fr; align-items: center; gap: 6px; color: var(--muted); text-align: center; }
+.bounds input { color: var(--ink); height: 33px; }
+.choice { padding: 12px 0; font-size: 13px; color: var(--label); border-top: 1px solid var(--line); }
+.layout-actions { display: flex; gap: 9px; align-items: center; border-top: 1px solid var(--line); padding-top: 15px; flex-wrap: wrap; }
+.layout-actions .subtle { font-size: 12px; }
+.layout-actions button[type=submit] { margin-left: auto; }
+.layout-actions button { min-height: 34px; }
+.layout-actions .quiet { padding-left: 0; }
+#layout[data-edited] .layout-actions .subtle { color: var(--primary); }
+.info { display: inline-flex; align-items: center; color: var(--muted); position: relative; outline: none; cursor: help; }
+.info .icon { width: 15px; height: 15px; }
+.info span { position: absolute; display: none; width: min(250px, 65vw); left: -115px; bottom: 24px; color: #fff; background: #1a2943; box-shadow: var(--shadow); font-size: 12px; padding: 10px 12px; border-radius: 8px; z-index: 2; }
+.info:is(:hover,:focus) span { display: block; }
+
+
+.topbar [role=group] { display:flex; gap:3px; padding:3px; background:var(--subtle); border:1px solid var(--line); border-radius:9px; }
+.topbar [role=group] button { padding: 5px 10px; line-height: 17px; font-size: 12px; color: var(--muted); border-radius: 6px; }
+.topbar [role=group] button[aria-pressed=true] { color: var(--primary); background: var(--panel); box-shadow: 0 1px 4px #0919391c; }
+.topbar [role=group] button:hover { color: var(--primary); }
+#render-quality, #physics { gap: 10px; color: var(--label); font-size: 13px; font-weight: 500; }
+.topbar [aria-busy=true] button[aria-pressed=true]::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor;
+  border-right-color: transparent; animation: quality-spin .65s linear infinite;
+}
+@keyframes quality-spin { to { transform: rotate(360deg); } }
+#quality-error, #physics-error { color: var(--error); font-size: 13px; padding-bottom: 10px; }
+#joints-panel { overflow: hidden; }
+.robot-view { background: #14223a; color: #fff; display: flex; flex-direction: column; }
+.robot-heading { padding: 18px 20px 0; gap: 9px; }
+.robot-heading .icon { color: #aec4f6; }
+#joint-count { color: #acbbd7; font-size: 12px; }
+#home-all { background: #ffffff0d; color: #ecf1ff; border: 1px solid #ffffff38; padding: 6px 10px; font-size: 12px; margin-left: auto; border-radius: 8px; }
+#home-all:hover { background: #ffffff23; }
+#home-all .icon { width: 15px; height: 15px; color: inherit; }
+.viewport {
+  position: relative; flex: 1 0 auto; height: clamp(240px, 32vh, 380px); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 72%, #395d96 0%, #233b63 34%, transparent 74%);
+}
+.viewport::before {
+  content: ""; position: absolute; inset: 0; background-image: radial-gradient(#b1ceff36 .8px, transparent 1px);
+  background-size: 18px 18px; mask-image: linear-gradient(transparent, black 24%, black 88%, transparent);
+}
+#robot-canvas { width: 100%; height: 100%; position: absolute; inset: 0; touch-action: none; cursor: grab; outline: none; }
+#robot-canvas.over { cursor: pointer; }
+#robot-canvas:active { cursor: grabbing; }
+.viewer-tools { display: grid; position: absolute; top: 16px; right: 14px; padding: 3px; border-radius: 9px; background: #0e1b3199; border: 1px solid #c5daff21; }
+.viewer-tools button { color: #d2e0ff; width: 29px; height: 30px; border-radius: 6px; }
+.viewer-tools button:hover { background: #ffffff20; color: white; }
+.viewer-tools button:disabled { opacity: .45; }
+.viewer-tools svg { width: 17px; height: 17px; }
+#view-status { position: absolute; display: flex; align-items: center; gap: 7px; left: 20px; top: 19px; color: #b9caef; font: 11px var(--mono); letter-spacing: .04em; pointer-events: none; }
+#view-status[data-code=live]::before { content: ""; height: 6px; width: 6px; border-radius: 50%; background: #42dfb2; box-shadow: 0 0 8px #42dfb280; }
+#view-status:not([data-code=live]) { inset: 0 52px 0 20px; justify-content: center; color: #e1edff; letter-spacing: normal; line-height: 1.55; font-family: inherit; font-size: 13px; }
+#part-hint { pointer-events: none; position: absolute; bottom: 9px; left: 16px; max-width: calc(100% - 68px); background: #09162bdb; color: #eff5ff; font-size: 12px; padding: 5px 9px; border-radius: 7px; }
+#part-hint:empty { display: none; }
+#group-picker { display: flex; gap: 3px; margin: 0 14px 14px; padding: 3px; border: 1px solid #ffffff14; border-radius: 10px; background:#0c192d9c; }
+#group-picker:empty { display: none; }
+#group-picker button { font-size: 12px; line-height: 18px; flex: 1 1 auto; color: #b9c9e6; border-radius: 7px; padding: 5px 3px; }
+#group-picker button:hover { color: white; background: #ffffff15; }
+#group-picker button[aria-pressed=true] { color: white; background: #395fe3; }
+.joint.selected { background: var(--tint); border-radius: 7px; box-shadow: -6px 0 var(--tint), 6px 0 var(--tint); }
+.joint.selected label { color: var(--primary); font-weight: bold; }
+.joint-controls { min-width: 0; }
+#robot-dialog { padding: 0; border: 0; border-radius: 18px; background: var(--panel); color: var(--ink); width: min(1250px, 93vw); max-width: none; max-height: 94dvh; }
+#robot-dialog::backdrop { background: #06132b9c; backdrop-filter: blur(5px); }
+#robot-dialog #joints-panel { border: 0; border-radius: 0; }
+#robot-dialog .viewport { min-height: 38vh; }
+@media (min-width: 850px) {
+  #robot-dialog #joints-panel { display: grid; grid-template-columns: minmax(0, 1fr) clamp(355px,31vw,430px); height: min(84dvh, 850px); min-height: 440px; }
+  #robot-dialog .robot-view { min-height: 0; }
+  #robot-dialog .viewport { height: auto; }
+  #robot-dialog #group-picker { margin: 0 22px 20px; }
+  #robot-dialog #group-picker button { padding-block: 9px; }
+  #robot-dialog .joint-controls { overflow: auto; }
+  #robot-dialog .joint-list { max-height: calc(min(84dvh, 850px) - 154px); }
+  #robot-dialog .joint { min-height: 49px; }
+}
+@media (max-height: 849px) and (min-width: 900px) {
+  .viewport { height: 222px; }
+  #group-picker { margin-bottom: 9px; }
+}
+@media (max-width: 510px) {
+  #lang button { padding-inline: 6px; }
+  #group-picker { margin-inline: 8px; }
+  #group-picker button { font-size: 11px; }
+  #robot-dialog { width: 95vw; }
+  #joint-count { display: none; }
+}
+#joints { padding: 0 22px; min-width: 0; }
+.joint-head { padding: 17px 0 13px; }
+.joint-head .quiet { color: var(--primary); padding: 1px 0 1px 7px; font-size: 12px; }
+.joint-head .icon { width: 15px; pointer-events: none; }
+.joint-head span { font-size: 13px; color: var(--muted); }
+.joint, .joint-labels { display: grid; grid-template-columns: minmax(35px, auto) minmax(64px, 1fr) 59px 65px; align-items: center; gap: 10px; }
+.joint-labels { border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); padding-bottom: 7px; }
+.joint-labels span:first-child { grid-column: 1/3; }
+.joint-labels span:not(:first-child) { text-align: center; }
+.joint-list { max-height: 323px; overflow: auto; margin: 0 -12px 7px 0; padding-right: 12px; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+.joint { min-height: 46px; }
+.joint + .joint { border-top: 1px solid var(--line); }
+.joint label, .measured { font: 13px var(--mono); color: var(--label); }
+.joint label { overflow-wrap: anywhere; }
+.measured { text-align: center; }
+.measured.off { color: var(--warn); }
+.joint input[type=number] { border-radius: 6px; height: 29px; padding: 3px; }
+.joint input[type=range] { --value: 50%; margin: 0; appearance: none; background: transparent; width: 100%; min-width: 0; height: 26px; }
+.joint input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--primary) var(--value), var(--line) var(--value)); height: 4px; border-radius: 4px; }
+.joint input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; background: var(--panel); border: 2px solid var(--primary); border-radius: 50%; margin-top: -5px; box-shadow: 0 1px 3px #364c8829; }
+.joint input[type=range]::-moz-range-track { height: 4px; background: var(--line); }
+.joint input[type=range]::-moz-range-progress { height: 4px; background: var(--primary); }
+.joint input[type=range]::-moz-range-thumb { border: 2px solid var(--primary); background: var(--panel); width: 10px; height: 10px; border-radius: 50%; }
+.joint-list.hand .joint { grid-template-columns: minmax(88px, 109px) minmax(40px, 1fr) 59px 65px; }
+.joint-list.hand label { font-size: 11px; }
+.joint-footer { border-top: 1px solid var(--line); padding: 12px 0; color: var(--muted); font-size: 12px; gap: 7px; }
+.joint-footer .icon { color: var(--ok); width: 16px; }
+#joints-state { font-family: var(--mono); }
+#joint-error:not(:empty) { padding: 12px 22px; }
+#detail { padding: 0 21px; }
+#detail:empty { display: none; }
+#objects > summary { padding: 19px 0; }
+#objects .heading > .icon:first-child { color: var(--label); }
+#objects .heading .chevron { color: var(--muted); width: 16px; }
+#objects h2 { font-size: 16px; }
+.object-meta { display: flex; align-items: center; font-size: 12px; color: var(--muted); gap: 8px; }
+.object-meta b { font-weight: 600; color: var(--label); }
+.object-body { padding: 15px 0 20px; border-top: 1px solid var(--line); }
+.object-body code { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#filter { margin: 12px 0 0; }
+#inventory { max-height: 305px; overflow: auto; scrollbar-width: thin; }
+.group-head { color: var(--muted); margin: 15px 0 5px; font-size: 12px; }
+.asset { font: 12px var(--mono); display: flex; gap: 10px; align-items: center; overflow-wrap: anywhere; padding: 7px 0; }
+.asset small { color: var(--primary); margin-left: auto; white-space: nowrap; font: 12px/1.5 sans-serif; }
+#catalog { padding: 0 20px; }
+#catalog > summary { padding: 14px 0; }
+#catalog[open] .chevron { transform: rotate(180deg); }
+#catalog .grid { max-height: min(300px, 38vh); overflow-y: auto; margin: 12px 0 18px; scrollbar-width: thin; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill,minmax(min(100%,190px),1fr)); }
+#catalog .card { background: var(--subtle); align-items: stretch; flex-direction: column; padding: 15px; border-radius: 11px; border: 1px solid transparent; white-space: normal; text-align: left; justify-content: flex-start; }
+.card .top { display: flex; justify-content: space-between; }
+.card .name { font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+#catalog .card.selected, #catalog .card:hover { border-color: var(--primary); background: var(--tint); }
+.card .meta { color: var(--muted); margin-top: auto; font-size: 12px; font-weight: 400; }
+.live { color: var(--ok); font-size: 12px; }
+@media (min-width: 1100px) {
+  .stage-state { min-width: 108px; text-align: right; }
+  .compact .stage-label { flex: 0 0 35%; }
+}
+@media (min-width: 1100px) and (max-width: 1300px) {
+  .wrap { width: 95%; }
+  main.wrap { gap: 18px; }
+  .criteria, .layout { padding-left: 19px; padding-right: 19px; }
+  .stage-main { gap: 5px 10px; }
+  .stage summary { gap: 9px; }
+  .stage-label { min-width: 26%; }
+}
+@media (min-width: 900px) and (max-height: 969px) {
+  .topbar { height: 62px; }
+  main.wrap { padding: 22px 0; }
+  .intro { padding-block: 0 2px; }
+  .intro h1 { margin-top: 8px; }
+  aside, .workspace, #inspector { gap: 16px; }
+  .criteria { padding-top: 19px; }
+  .tracks { margin: 13px 0; }
+  .joint-id { margin-bottom: 11px; }
+  .stage summary { min-height: 54px; padding-block: 11px; }
+  .criteria-note { padding-block: 13px; margin-top: 5px; }
+  .layout { padding-block: 18px; }
+  .layout .heading { margin-bottom: 14px; }
+  .range { padding: 12px 0 14px; }
+  .axes { margin-top: 10px; }
+  .layout-actions { padding-top: 13px; }
+}
+@media (min-width: 900px) and (max-height: 849px) {
+  .topbar { height: 54px; }
+  main.wrap { padding-block: 16px; }
+  .intro h1 { font-size: 23px; margin-top: 6px; }
+  .instruction { margin-top: 4px; }
+  aside, .workspace, #inspector { gap: 13px; }
+  .criteria { padding-top: 14px; }
+  .tracks { margin: 10px 0; }
+  .joint-id { margin-bottom: 7px; }
+  .stage summary { min-height: 47px; padding-block: 8px; }
+  .criteria-note { padding-block: 10px; }
+  .layout { padding-block: 13px; }
+  .layout .heading { margin-bottom: 10px; }
+  .range { padding: 10px 0 12px; }
+  .axes { margin-top: 8px; }
+  .layout-actions { padding-top: 10px; }
+  .robot-heading { padding-top: 15px; }
+  .joint-head { padding-block: 12px 10px; }
+  .joint { min-height: 41px; }
+  .joint-list { max-height: 288px; }
+  .joint-footer { padding-block: 10px; }
+  #objects > summary { padding-block: 15px; }
+}
+@media (max-width: 1099px) {
+  .wrap { width: 94%; }
+  main.wrap { gap: 16px; grid-template-columns: minmax(0, 1fr) 355px; padding-top: 20px; }
+  .criteria, .layout { padding-left: 18px; padding-right: 18px; }
+  .stage summary { padding: 11px 9px; gap: 9px; }
+  .stage-main { display: grid; gap: 3px; }
+  .stage-label { max-width: none; }
+  .axes { gap: 10px; }
+  .bounds { gap: 3px; grid-template-columns: 1fr 8px 1fr; }
+  .layout-tools { gap: 9px; }
+  #joints { padding: 0 16px; }
+  .robot-heading { padding: 17px 16px 0; }
+  .joint, .joint-labels { gap: 6px; }
+  .joint-list.hand .joint { grid-template-columns: 90px minmax(36px,1fr) 52px 63px; }
+}
+@media (max-width: 899px) {
+  .wrap { width: min(92%, 730px); }
+  main.wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+  .status { margin-left: auto; }
+}
+@media (max-width: 1070px) {
+  .topbar:has(#physics:not([hidden])) { height: auto; flex-wrap: wrap; padding-block: 12px; row-gap: 10px; }
+  #physics, #render-quality { order: 1; flex: 1 0 42%; justify-content: space-between; }
+}
+@media (max-width: 670px) {
+  #physics, #render-quality { flex-basis: 100%; }
+}
+@media (max-width: 640px) {
+  .topbar { height: 57px; gap: 10px; }
+  .brand { font-size: 17px; gap: 6px; }
+  .brand svg { width: 24px; }
+  .page-title { border: 0; padding: 0; font-size: 13px; }
+  .status { font-size: 11px; gap: 6px; }
+  .intro h1 { font-size: 22px; }
+  .instruction { font-size: 14px; }
+  .eyebrow { font-size: 12px; gap: 8px; }
+  .workspace, #inspector, aside { gap: 14px; }
+  .criteria, .layout { padding: 16px; }
+  .criteria { padding-bottom: 0; }
+  h2 { font-size: 15px; }
+  .heading { gap: 7px; }
+  .heading > .icon { width: 17px; }
+  .stage-count, .stage-count b, .verdict { font-size: 11px; }
+  .verdict { padding: 3px 6px; }
+  .joint-id code { font-size: 11px; }
+  .stage summary { grid-template-columns: 26px minmax(0,1fr) auto 14px; gap: 7px; padding: 12px 9px; }
+  .stage .number { height: 24px; width: 24px; font-size: 12px; }
+  .rule, .stage-state { font-size: 11px; }
+  .stage-label { font-size: 13px; }
+  .stage-label small { font-size: 10px; }
+  .compact .threshold { min-width: auto; }
+  .rule { column-gap: 6px; }
+  .hold::before { margin-right: 6px; }
+  .stage-info { padding-left: 12px; }
+  .criteria-note { gap: 6px; font-size: 11px; }
+  .metric { gap: 4px; }
+  .metric + .metric { padding-left: 7px; }
+  .axes { grid-template-columns: auto minmax(0,1fr); align-items: center; }
+  .axis { display: contents; }
+  .axis-name { margin: 0; }
+  .layout-tools { width: 100%; justify-content: space-between; }
+  .layout-actions .subtle { width: 100%; order: 3; }
+  .position { width: 100%; }
+  #detail { padding: 0 16px; }
+}
+@media (max-width: 430px) {
+  .status { max-width: 110px; }
+  .brand svg { display: none; }
+  .page-title { font-size: 12px; }
+  #progress { margin: 0 -7px; }
+  .stage summary { grid-template-columns: 24px minmax(0,1fr) 14px; grid-template-rows: auto auto; }
+  .number, .stage summary > .chevron { grid-row: 1 / 3; }
+  .stage summary > .chevron { grid-column: 3; }
+  .stage-state { grid-column: 2; }
+  .stage-label { font-size: 14px; }
+  .rule { font-size: 12px; }
+  .stage-count { gap: 3px; }
+  .joint-list.hand .joint { grid-template-columns: 84px minmax(25px, 1fr) 47px 54px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row topbar">
+    <div class="brand row">
+      <svg aria-hidden="true" viewBox="0 0 36 32" fill="currentColor">
+        <path d="M12 2H28L23 10H7L12 2ZM5.5 12.5H19L14 20.5H.5L5.5 12.5Z"/>
+        <path d="M22 12.5H35.5L24.5 30H8.5L13 23H15.5L22 12.5Z"/>
+      </svg>D01
+    </div>
+    <span class="page-title" data-t="page"></span>
+    <div class="spacer"></div>
+    <div class="row status" id="status" data-code="idle" role="status"><span class="dot"></span><span id="status-text"></span></div>
+    <div class="row" id="physics" hidden>
+      <span id="physics-label"></span>
+      <div id="physics-options" role="group" aria-labelledby="physics-label">
+        <button type="button" data-solver="mujoco_cpu">CPU</button>
+        <button type="button" data-solver="mujoco_warp">GPU</button>
+      </div>
+    </div>
+    <div class="row" id="render-quality" hidden>
+      <span id="quality-label"></span>
+      <div id="quality-options" role="group" aria-labelledby="quality-label">
+        <button type="button" data-quality="full"></button>
+        <button type="button" data-quality="performance"></button>
+      </div>
+    </div>
+    <div id="lang" role="group" aria-label="Language">
+      <button type="button" lang="en" data-lang="en">EN</button>
+      <button type="button" lang="zh-CN" data-lang="zh">中文</button>
+    </div>
+  </div>
+  <div class="wrap" id="quality-error" role="alert" hidden></div>
+  <div class="wrap" id="physics-error" role="alert" hidden></div>
+</header>
+<main class="wrap">
+  <div class="workspace">
+    <details class="panel" id="catalog" hidden>
+      <summary class="row"><h2 data-t="tasks"></h2><span class="subtle" id="count"></span><span class="spacer"></span><span id="catalog-icon"></span></summary>
+      <input id="search" type="search" autocomplete="off">
+      <div class="grid" id="grid"></div>
+    </details>
+    <div id="inspector"></div>
+  </div>
+  <aside>
+    <section class="panel" id="joints-panel">
+      <div class="robot-view">
+        <div class="robot-heading row">
+          <span id="robot-icon"></span><h2 data-t="joints"></h2><span id="joint-count"></span>
+          <button type="button" id="home-all" disabled></button>
+        </div>
+        <div class="viewport">
+          <canvas id="robot-canvas"></canvas>
+          <span id="view-status" role="status"></span>
+          <div class="viewer-tools">
+            <button type="button" id="expand-view"></button>
+            <button type="button" id="zoom-in"></button>
+            <button type="button" id="zoom-out"></button>
+            <button type="button" id="reset-view"></button>
+          </div>
+          <span id="part-hint"></span>
+        </div>
+        <div id="group-picker"></div>
+      </div>
+      <div class="joint-controls">
+        <div id="joint-error" class="notice" role="alert"></div>
+        <div id="joints"></div>
+      </div>
+    </section>
+    <section class="panel" id="detail"></section>
+  </aside>
+</main>
+<dialog id="robot-dialog"></dialog>
+<script src="/task_preview_3d.js"></script>
+<script>
+
+const TEXT = {
+  en: {
+    title: "D01 Task Preview",
+    page: "Task Preview",
+    tasks: "Task library",
+    count: (shown, total) => `${shown} of ${total}`,
+    search: "Search by id or name",
+    status: {
+      idle: "No preview running",
+      switching: "Restarting preview…",
+      starting: "Starting preview (30–60 s)…",
+      running: "Preview running",
+      exited: "Preview exited",
+    },
+    exited_detail: (code, log) => `Exit code ${code}. Log: ${log}`,
+    live: "Live",
+    meta: (d, s) => `<b>${d} dynamic</b> · ${s} static`,
+    load: "Load in preview",
+    dynamic: "Dynamic objects",
+    jointed: "jointed",
+    static: "Static objects",
+    switch_failed: "Switch failed",
+    joints: "Joint control",
+    joints_wait: "Available once the preview is running.",
+    home_all: "Home all",
+    home_group: "Home group",
+    groups: { torso: "Torso", neck: "Neck", left_arm: "Left arm", right_arm: "Right arm", left_hand: "Left hand", right_hand: "Right hand" },
+    joint_failed: "Joint command failed",
+  },
+  zh: {
+    title: "D01 任务预览",
+    page: "任务预览",
+    tasks: "任务列表",
+    count: (shown, total) => `${shown} / ${total}`,
+    search: "按编号或名称搜索",
+    status: {
+      idle: "未运行预览",
+      switching: "正在重启预览…",
+      starting: "预览启动中（约 30–60 秒）…",
+      running: "预览运行中",
+      exited: "预览已退出",
+    },
+    exited_detail: (code, log) => `返回码 ${code}，日志：${log}`,
+    live: "当前",
+    meta: (d, s) => `<b>${d} 动态</b> · ${s} 静态`,
+    load: "在预览中打开",
+    dynamic: "动态物体",
+    jointed: "关节",
+    static: "静态物体",
+    switch_failed: "切换失败",
+    joints: "关节控制",
+    joints_wait: "预览运行后可用。",
+    home_all: "全部归位",
+    home_group: "本组归位",
+    groups: { torso: "躯干", neck: "颈部", left_arm: "左臂", right_arm: "右臂", left_hand: "左手", right_hand: "右手" },
+    joint_failed: "关节指令失败",
+  },
+};
+
+let lang = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en";
+let state = { scenes: [], current: null, status: { code: "idle" } };
+let selected = null;
+let busy = false;
+let query = "";
+
+const $ = (id) => document.getElementById(id);
+const t = () => TEXT[lang];
+const escape = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Keep authored names and policy instructions separate, including when a translation is unavailable.
+function taskText(entry, text, locale = lang) {
+  const translations = entry.translations?.[locale] ?? {};
+  return Object.hasOwn(translations, text) && typeof translations[text] === "string" ? translations[text] : text;
+}
+function taskName(entry, locale = lang) {
+  return entry.task?.name ? taskText(entry, entry.task.name, locale) : locale === "zh" ? entry.name_zh : entry.name_en;
+}
+
+const icons = {
+  plus: '<path d="M5 12h14M12 5v14"/>',
+  minus: '<path d="M5 12h14"/>',
+  frame: '<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3.5"/>',
+  expand: '<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>',
+  shrink: '<path d="m6 6 12 12M18 6 6 18"/>',
+  reset: '<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z"/>',
+  stage: '<path d="m3 6 2 2 4-4M12 6h9M3 13l2 2 4-4m3 2h9M3 20h6m3 0h9"/>',
+  dice: '<rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(12 12 12)"/><path stroke-width="3" d="M9 7.5h.01M12 12h.01m2.99 4.5h.01"/>',
+  robot: '<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3M10 3h4M8 12v2m8-2v2m-6 3h4M1 12v3m22-3v3"/>',
+  cube: '<path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5M3 7l9 5m-4-7.5 9 5"/>',
+  step: '<path d="M2 12h5l3.5-8 4 16 3-8H22"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  play: '<path d="M6 3v18l15-9z"/>',
+  check: '<path d="m4 12 5 5 11-11" stroke-width="2.6"/>',
+  target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3m14 0h3"/>',
+  infinity: '<path d="M12 12c-2-2-3-5-6-5-5 0-5 10 0 10 3 0 4-3 6-5s3-5 6-5c5 0 5 10 0 10-3 0-4-3-6-5Z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.1"/>',
+};
+const icon = (name, cls = "") => `<svg aria-hidden="true" class="icon ${cls}" viewBox="0 0 24 24">${icons[name]}</svg>`;
+const chevron = icon("down", "chevron");
+const tr = (en, zh) => lang === "zh" ? zh : en;
+
+function renderStatic() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = t().title;
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = t()[el.dataset.t];
+  for (const button of $("lang").children) button.setAttribute("aria-pressed", button.dataset.lang === lang);
+  $("physics-label").textContent = tr("Physics", "物理后端");
+  for (const button of $("physics-options").children) {
+    button.title = tr("Changing physics restarts the preview and resets the trial.",
+                      "切换物理后端会重启预览并重置本轮任务。");
+  }
+  $("quality-label").textContent = tr("Rendering", "渲染画质");
+  for (const button of $("quality-options").children) {
+    const full = button.dataset.quality === "full";
+    button.textContent = full ? tr("Full", "完整画质") : tr("Performance", "性能优先");
+    button.title = full ? tr("Original OVRTX rendering", "原始 OVRTX 渲染")
+      : tr("Asynchronous rendering with DLSS Performance", "异步渲染，DLSS 性能模式");
+  }
+  viewButtons();
+  $("search").placeholder = t().search;
+  $("search").setAttribute("aria-label", t().search);
+  $("catalog-icon").innerHTML = chevron;
+  $("robot-icon").innerHTML = icon("robot");
+  $("home-all").innerHTML = icon("home") + t().home_all;
+}
+
+function renderStatus() {
+  const status = state.status;
+  const code = busy ? "switching" : status.code;
+  $("status").dataset.code = code;
+  if ($("status-text").textContent !== t().status[code]) $("status-text").textContent = t().status[code];
+  $("status").title = code === "exited" ? t().exited_detail(status.returncode, status.log) : "";
+}
+
+function matches(task) {
+  if (!query) return true;
+  const q = query.toLowerCase();
+  return [task.id, taskName(task, "en"), taskName(task, "zh"), task.path].some((s) => s.toLowerCase().includes(q));
+}
+
+const fmt = (n) => Number(n.toFixed(4));
+const rangeAxes = [
+  ["offset_x_m", "X", 100, "cm"], ["offset_y_m", "Y", 100, "cm"], ["yaw_offset_deg", "Yaw", 1, "°"]
+];
+const chosen = () => state.scenes.find((s) => s.path === selected);
+const liveReport = () => selected === state.current && state.status.code === "running" ? joints?.preview : null;
+const layoutOf = (entry) => (entry.path === state.current && state.layout) || entry.randomization || {};
+const raw = (value) => '<pre>' + escape(JSON.stringify(value, null, 2)) + '</pre>';
+
+function stageName(name) {
+  const translated = taskText(chosen(), name);
+  if (translated !== name) return translated;
+  const label = {
+    door_opened: tr("Door opened", "打开门"),
+    drawer_opened: tr("Drawer opened", "拉开抽屉"), success: tr("Final condition", "最终成功条件")
+  };
+  return Object.hasOwn(label, name) ? label[name] : name.replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
+}
+
+function conditionText(node, units) {
+  if (node.not) return tr("Not ", "不满足 ") + "(" + conditionText(node.not, units) + ")";
+  const children = node.all_of || node.any_of || node.of;
+  if (children) {
+    const op = node.all_of ? tr(" AND ", " 且 ") : tr(" OR ", " 或 ");
+    const prefix = node.at_least ? tr("At least ", "至少 ") + node.at_least + " / " + children.length + " " : "";
+    return prefix + "(" + children.map(n => conditionText(n, units)).join(node.of ? ", " : op) + ")";
+  }
+  const target = node.asset_cfg?.name || node.subject_name || node.object_name || node.name || "";
+  const joint = node.asset_cfg?.joint_names?.[0] || "";
+  if (node.predicate === "joint_position_in_range") {
+    const unit = units?.[target]?.[joint];
+    const scale = unit === "mm" ? 1000 : 1;
+    const suffix = unit ? " " + unit : tr(" (m or rad)", "（米或弧度）");
+    const bounds = [node.min_position != null ? "≥ " + fmt(node.min_position * scale) + suffix : "",
+      node.max_position != null ? "≤ " + fmt(node.max_position * scale) + suffix : ""].filter(Boolean);
+    return [target, joint].filter(Boolean).join(" / ") + " " + bounds.join(" · ");
+  }
+  if (node.predicate === "is_away_from_rest_openness") {
+    return [target, joint].filter(Boolean).join(" / ") + tr(" change from ", " 相对开度 ") + fmt(node.rest_openness * 100)
+      + "%" + tr(" > ", " 的变化量 > ") + fmt(node.min_openness_change * 100) + "%";
+  }
+  if (node.predicate === "depth_in_range") {
+    const range = node.depth_max == null ? "≥ " + node.depth_min : "[" + node.depth_min + ", " + node.depth_max + "]";
+    return target + " / " + node.receiver_name + tr(" depth ", " 轴向深度 ") + range + " m";
+  }
+  if (["tilt_axis_aligned","body_tilt_axis_aligned"].includes(node.predicate)) {
+    const ref = [target, node.subject_body].filter(Boolean).join(".");
+    return ref + " / " + node.receiver_name + tr(" axis angle ≤ ", " 轴夹角 ≤ ") + fmt(node.max_tilt_rad * 180 / Math.PI) + "°";
+  }
+  if (node.predicate === "object_in_target_aabb") {
+    return target + tr(" bounding volume in ", " 包围盒位于 ") + node.target_name
+      + tr(" ≥ ", " 内的体积比例 ≥ ") + fmt(100 * (node.minimum_contained_fraction ?? 1)) + "%";
+  }
+  if (node.predicate === "contact_material_active") return target + tr(" activated", " 已触发");
+  if (node.predicate === "points_in_separate_boxes") return node.subject_names.join(", ")
+    + tr(" in separate slots of ", " 分别位于不同槽位 · ") + node.receiver_name;
+  if (node.predicate === "point_in_box") return target + tr(" inside ", " 进入 ") + node.receiver_name + tr(" target region", " 目标区域");
+  if (node.predicate === "velocity_below_threshold") return target + tr(" speed ≤ ", " 速度 ≤ ") + node.linear_velocity_threshold + " m/s";
+  return [target, node.predicate?.replaceAll("_", " "), node.receiver_name || node.target_name].filter(Boolean).join(" · ");
+}
+
+function stageList(success, units) {
+  const milestones = success.milestones || [];
+  const legacy = !milestones.some(stage => "required" in stage);
+  const last = { name: "success", required: true, all_of: success.all_of, hold_s: success.hold_s ?? 1 };
+  if (success.settled?.length) {
+    last.settled = success.settled;
+    last.max_speed_mps = success.max_speed_mps ?? 0.05;
+  }
+  const stages = [...milestones, last];
+  // Factor out an identical measured joint only when every check uses that joint alone.
+  const targets = stages.map(stage => {
+    const test = stage.all_of[0];
+    if (stage.settled || stage.all_of.length !== 1 || test?.predicate !== "joint_position_in_range") return "";
+    const cfg = test.asset_cfg;
+    return cfg?.name && cfg.joint_names?.length === 1 ? cfg.name + " / " + cfg.joint_names[0] : "";
+  });
+  const common = targets.every(name => name === targets[0]) ? targets[0] : "";
+  const rows = stages.map((stage, index) => {
+    const lines = stage.all_of.map(n => conditionText(n, units));
+    if (stage.settled) lines.push(stage.settled.join(", ") + tr(" speed ≤ ", " 速度 ≤ ") + last.max_speed_mps + " m/s");
+    const text = lines.join(tr(" AND ", " 且 "));
+    const shortRule = common ? text.slice(common.length).trim() : text.length > 128 ? text.slice(0, 125) + "…" : text;
+    const hold = tr("Hold ", "保持 ") + (stage.hold_s ?? 1) + " s";
+    const required = stage.required || legacy;
+    const kind = required ? tr("Required", "必需") : tr("Optional", "可选");
+    return `<li><details class="stage ${common ? "compact" : ""}" data-stage="${escape(stage.name)}">
+      <summary>
+        <span class="number">${index+1}</span>
+        <span class="stage-main">
+          <span class="stage-label">${escape(stageName(stage.name))}<small>${kind}</small></span>
+          <span class="rule"><span class="threshold">${escape(shortRule)}</span><span class="hold">${escape(hold)}</span></span>
+        </span>
+        <span class="stage-state"></span>${chevron}
+      </summary>
+      <div class="stage-info">${lines.map(line => `<p>${escape(line)}</p>`).join("")}${raw(stage)}</div>
+    </details></li>`;
+  }).join("");
+  return `<div class="tracks" aria-hidden="true">${"<i></i>".repeat(stages.length)}</div>
+    ${common ? `<div class="row joint-id">${icon("target")}${tr("Joint", "判定关节")}<code>${escape(common)}</code></div>` : ""}
+    <ol id="progress">${rows}</ol>`;
+}
+
+function layoutEditor(entry) {
+  const cfg = layoutOf(entry);
+  const heading = icon("dice") + `<h2>${tr("Randomization", "随机化")}</h2>`;
+  if (!Object.keys(cfg).length) return `<section class="panel layout"><div class="heading">${heading}</div>
+    <p class="subtle">${tr("Fixed layout. No randomization rules in this scene.", "固定布局，场景未配置随机化规则。")}</p></section>`;
+  const uniform = cfg.placement_mode === "uniform";
+  const rows = Object.entries(cfg.placement || {}).map(([name, rule]) => {
+    const axes = rangeAxes.map(([key, title, scale, unit]) => {
+      if (key === "yaw_offset_deg" && rule.uniform_orientation) return "";
+      const values = rule[key] || [0, 0];
+      const label = title === "Yaw" ? tr("Yaw", "偏航") : title + tr(" offset", " 偏移");
+      const input = (i) => `<input type="number" required step="any" aria-label="${escape(name)} ${label} ${i ? tr("max","上限") : tr("min","下限")} ${unit}"
+        data-axis="${key}" value="${fmt(values[i] * scale)}">`;
+      return `<div class="axis"><div class="axis-name">${label} <span>${unit}</span></div>
+        <div class="bounds">${input(0)}<span>–</span>${input(1)}</div></div>`;
+    }).join("");
+    const extra = [rule.follow && tr("Offsets in frame of ", "偏移参考系为 ") + rule.follow, rule.uniform_orientation && tr("3D rotation", "三维旋转"),
+      rule.release_height_m != null && tr("Release +", "释放高度 +") + rule.release_height_m + " m"].filter(Boolean);
+    return `<div class="range" data-asset="${escape(name)}"><div class="asset-heading">
+        <label class="row"><input type="checkbox" class="moving" ${rule.enabled !== false ? "checked" : ""}>${escape(name)}</label>
+        <span class="subtle">${escape(extra.join(" · "))}</span><span class="position subtle"></span>
+      </div><div class="axes">${axes}</div></div>`;
+  }).join("");
+  const extras = [["pose_groups",tr("Pose sets","离散姿态组合")],["appearance",tr("Appearance","外观范围")],["light",tr("Lighting","灯光范围")]]
+    .filter(([key]) => Object.keys(cfg[key] || {}).length)
+    .map(([key,title]) => `<details class="choice"><summary class="row">${title}<span class="spacer"></span>${chevron}</summary>${raw(cfg[key])}</details>`).join("");
+  const frame = uniform ? tr("Offsets from the initial position. X points forward and Y left from the robot’s initial heading.", "相对初始位置采样。X 沿机器人初始朝向向前，Y 向左。")
+    : tr("Offsets along the environment X and Y axes.", "沿环境坐标系的 X、Y 轴采样。");
+  return `<form class="panel layout" id="layout"><div class="heading">
+    ${heading}<span class="subtle">${uniform ? tr("Uniform","均匀采样") : tr("Constrained","约束采样")}</span>
+    <span class="info" tabindex="0">${icon("info")}<span role="tooltip">${frame}</span></span>
+    <div class="layout-tools">
+      <label class="row" for="seed">${tr("Seed","种子")}<input id="seed" type="number" min="0" max="2147483647" step="1" required value="${escape(cfg.seed ?? 42)}"></label>
+      <label class="switch"><input id="random-enabled" role="switch" type="checkbox" ${cfg.enabled ? "checked" : ""}>${tr("Enable","启用")}</label>
+    </div></div>
+    <div class="ranges">${rows}</div>${extras}
+    <div class="layout-actions">
+      <button class="quiet" id="restore" type="button">${icon("reset")}${tr("Restore settings","恢复场景配置")}</button>
+      <span class="subtle">${tr("Preview only · Reload takes 30–60 s", "仅本次预览生效 · 重载约 30–60 秒")}</span>
+      <button class="secondary" type="submit">${tr("Apply & reload", "应用并重载")}</button>
+    </div><div class="notice" role="alert"></div></form>`;
+}
+
+function renderInspector() {
+  const entry = chosen();
+  if (!entry) { $("inspector").innerHTML = ""; return; }
+  const task = entry.task || {};
+  const active = selected === state.current && state.status.code === "running" && !busy;
+  const title = taskName(entry);
+  const instruction = taskText(entry, task.instruction || "");
+  const deadline = task.episode_length_s ?? 120;
+  const load = entry.path !== state.current || state.status.code === "exited";
+  $("inspector").innerHTML = `<section class="intro">
+    <div class="intro-body">
+      <div class="eyebrow"><span class="task-id">${escape(entry.id)}</span>${task.id ? "" : tr("Scene","场景")}<span id="round"></span></div>
+      <h1>${escape(title)}</h1>
+      ${instruction ? `<p class="instruction">${escape(instruction)}</p>` : ""}
+    ${active ? `<button class="primary" id="reset">${icon("reset")}${layoutOf(entry).enabled ? tr("Reset & resample","重置并重新采样") : tr("Reset scene","重置场景")}</button>` : ""}
+    ${load ? `<button class="primary" id="inspect-load" ${busy || state.status.code === "switching" ? "disabled" : ""}>${icon("play")}${t().load}</button>` : ""}
+    </div><div class="notice" id="trial-error" role="alert"></div>
+    </section>
+    <section class="panel criteria">
+      <div class="heading">${icon("stage")}<h2>${tr("Stages & success criteria","阶段与成功判定")}</h2>
+        <span class="verdict" id="verdict" role="status"></span><span class="spacer"></span><span id="stage-count" class="stage-count"></span></div>
+      ${task.success ? `${stageList(task.success,liveReport()?.joint_units)}
+        <div class="criteria-note">
+          <span class="metric">${icon("infinity")}${tr("Untimed preview","预览不限时")}</span>
+          <span class="metric">${tr("Evaluation limit ","正式任务时限 ")}${escape(deadline)} s</span>
+          <span class="spacer"></span><span class="metric">${tr("Progress score","进度分")} <span id="score"></span></span>
+        </div>` : `<p class="empty">${tr("This scene has no success rule.", "本场景未设置成功条件。")}</p>`}
+    </section>${layoutEditor(entry)}`;
+  if ($("inspect-load")) $("inspect-load").onclick = () => select(selected);
+  if ($("reset")) $("reset").onclick = resetTrial;
+  if ($("layout")) {
+    $("layout").onsubmit = applyLayout;
+    $("restore").onclick = () => select(selected);
+    $("layout").querySelectorAll("input,button").forEach(el => { el.disabled = !active; });
+    $("layout").oninput = () => {
+      $("layout").dataset.edited = "true";
+      $("layout").querySelector("button[type=submit]").className = "primary";
+    };
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  if (!$("verdict")) return;
+  const report = liveReport();
+  const code = report?.status || (selected !== state.current ? "offline" : "waiting");
+  const labels = {running:tr("In progress","判定中"),success:tr("Success","任务成功"),
+    unscored:tr("Unscored","未设置判定"),offline:tr("Not loaded","未加载"),waiting:tr("Waiting","等待连接")};
+  if ($("verdict").textContent !== labels[code]) $("verdict").textContent = labels[code];
+  $("verdict").dataset.state = code;
+  $("round").textContent = report ? tr("Trial ", "第 ") + report.episode + tr(""," 轮") : "";
+  if ($("progress")) {
+    $("score").textContent = report ? Math.round(100*report.score) + "%" : "—";
+    const stages = Object.values(report?.stages || {});
+    const doneCount = stages.filter(s => s.status === "completed").length;
+    const count = stages.length ? `<b class="completed-count">${doneCount}</b> / <b>${stages.length}</b> ${tr("complete", "已完成")}` : "";
+    if ($("stage-count").innerHTML !== count) $("stage-count").innerHTML = count;
+    const tracks = document.querySelectorAll(".tracks i");
+    document.querySelectorAll(".stage").forEach((row, i) => {
+      const stage = report?.stages?.[row.dataset.stage];
+      const done = stage?.status === "completed";
+      const active = stage?.status === "active" && code !== "success";
+      const status = done ? "completed" : active ? "active" : "waiting";
+      if (row.dataset.state !== status) {
+        row.dataset.state = tracks[i].dataset.state = status;
+        row.querySelector(".number").innerHTML = done ? icon("check") : i+1;
+      }
+      row.querySelector(".stage-state").textContent = done ? tr("Completed","已完成") :
+        active ? tr("Active ","当前 ") + stage.consecutive_steps + " / " + stage.required_steps + tr(" steps"," 步") :
+        code === "success" ? tr("Not reached","未完成") : tr("Waiting","等待中");
+    });
+  }
+  document.querySelectorAll(".range").forEach(row => {
+    const xy = report?.initial_xy_m?.[row.dataset.asset];
+    row.querySelector(".position").textContent = xy ? tr("Initial XY ", "本轮初始 XY ") + xy.map(v => v.toFixed(3)).join(", ") + " m" : "";
+  });
+}
+
+let qualityRequest = null;
+let qualityError = "";
+let pendingSolver = null;
+function renderPhysics() {
+  const code = state.status.code;
+  const active = joints?.physics_solver || state.physics_solver;
+  $("physics").hidden = !state.current || !active;
+  const switching = !!pendingSolver || code === "switching" || code === "starting";
+  $("physics-options").setAttribute("aria-busy", switching);
+  for (const button of $("physics-options").children) {
+    button.setAttribute("aria-pressed", button.dataset.solver === (pendingSolver || active));
+    button.disabled = busy || switching || !!qualityRequest || !!joints?.pending_quality ||
+      (code !== "exited" && (code !== "running" || !joints));
+  }
+}
+
+$("physics-options").addEventListener("click", async event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled || busy) return;
+  const solver = button.dataset.solver;
+  if (solver === state.physics_solver && state.status.code !== "exited") return;
+  const request = {physics_solver:solver, revision:state.revision};
+  pendingSolver = solver;
+  busy = true;
+  $("physics-error").hidden = true;
+  clearCommands();
+  render();
+  try {
+    const response = await fetch("/api/physics", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(request),
+    });
+    if (!response.ok) {
+      const problem = await response.json().catch(() => ({}));
+      throw new Error(problem.error || response.statusText);
+    }
+    joints = null;
+    state = await response.json();
+  } catch (error) {
+    $("physics-error").textContent = tr("Could not change physics · ", "切换物理后端失败 · ") + error.message;
+    $("physics-error").hidden = false;
+  } finally {
+    busy = false;
+    pendingSolver = null;
+    render();
+    await refresh();
+  }
+});
+
+function renderQuality() {
+  renderPhysics();
+  const available = !busy && state.status.code === "running" && !!joints?.render_quality;
+  $("render-quality").hidden = !available;
+  const problem = qualityError || joints?.quality_error;
+  $("quality-error").hidden = !available || !problem;
+  if (!available) return;
+  if (problem) $("quality-error").textContent = tr("Rendering change failed · ", "切换渲染失败 · ") + problem;
+  const pendingMode = qualityRequest?.quality || joints.pending_quality;
+  $("quality-options").setAttribute("aria-busy", !!pendingMode);
+  for (const button of $("quality-options").children) {
+    button.setAttribute("aria-pressed", button.dataset.quality === (pendingMode || joints.render_quality));
+    button.disabled = !!pendingMode;
+  }
+}
+
+$("quality-options").addEventListener("click", async event => {
+  const quality = event.target.closest("button")?.dataset.quality;
+  if (!quality || !joints || qualityRequest || joints.pending_quality || quality === joints.render_quality) return;
+  const request = {action:"render_quality", quality, revision:state.revision};
+  qualityRequest = request;
+  qualityError = "";
+  renderQuality();
+  try {
+    const response = await fetch("/api/preview", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(request),
+    });
+    const reply = await response.json();
+    if (request.revision !== state.revision) return;
+    if (!response.ok) throw new Error(reply.error);
+    acceptSnapshot(reply);
+  } catch (error) {
+    if (request.revision === state.revision) qualityError = error.message;
+  } finally {
+    qualityRequest = null;
+    renderQuality();
+  }
+});
+
+async function resetTrial() {
+  const button = $("reset");
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/preview", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({action:"reset",revision:state.revision})});
+    const reply = await response.json();
+    if (!response.ok) throw new Error(reply.error);
+    $("trial-error").textContent = "";
+  } catch (e) {
+    if ($("trial-error")) $("trial-error").textContent = e.message;
+  } finally { button.disabled = false; updateProgress(); }
+}
+
+async function applyLayout(event) {
+  event.preventDefault();
+  const form = event.target;
+  const settings = {enabled:$("random-enabled").checked,seed:Number($("seed").value),placement:{}};
+  try {
+    for (const row of form.querySelectorAll(".range")) {
+      const rule = {enabled:row.querySelector(".moving").checked};
+      for (const [key,title,scale] of rangeAxes) {
+        const bounds = Array.from(row.querySelectorAll('[data-axis="' + key + '"]'), el => Number(el.value)/scale);
+        if (!bounds.length) continue;
+        if (bounds[0] > bounds[1]) throw new Error(row.dataset.asset + " · " + title + tr(" minimum exceeds maximum", " 下限大于上限"));
+        rule[key] = bounds;
+      }
+      settings.placement[row.dataset.asset] = rule;
+    }
+    form.querySelectorAll("button").forEach(b => { b.disabled = true; });
+    const response = await fetch("/api/randomization", {method:"POST", headers:{"Content-Type":"application/json"},body:JSON.stringify({revision:state.revision,randomization:settings})});
+    const reply = await response.json();
+    if (!response.ok) throw new Error(reply.error);
+    await refresh();
+  } catch(e) {
+    form.querySelector(".notice").textContent = e.message;
+    form.querySelectorAll("button").forEach(b => { b.disabled = false; });
+  }
+}
+
+function renderGrid() {
+  const shown = state.scenes.filter(matches);
+  $("count").textContent = t().count(shown.length, state.scenes.length);
+  $("grid").innerHTML = shown.map((task) => {
+    const classes = ["card"];
+    if (task.path === selected) classes.push("selected");
+    const live = task.path === state.current ? `<span class="live">${t().live}</span>` : "";
+    return `<button type="button" class="${classes.join(" ")}" data-path="${escape(task.path)}">
+      <div class="top"><span class="tid">${escape(task.id)}</span>${live}</div>
+      <div class="name">${escape(taskName(task))}</div>
+      <div class="meta">${t().meta(task.dynamic.length, task.static.length)}</div>
+    </button>`;
+  }).join("");
+}
+
+function renderDetail() {
+  const task = chosen();
+  if (!task) { $("detail").innerHTML = ""; return; }
+  const exited = task.path === state.current && state.status.code === "exited"
+    ? `<div class="log">${escape(t().exited_detail(state.status.returncode, state.status.log))}</div>` : "";
+  const open = $("objects")?.open;
+  $("detail").innerHTML = `${exited}
+    <details id="objects" ${open ? "open" : ""}>
+      <summary class="heading">${icon("cube")}<h2>${tr("Scene objects", "场景物体")}</h2>
+        <span class="spacer"></span><span class="object-meta">${t().meta(task.dynamic.length,task.static.length)}</span>${chevron}</summary>
+      <div class="object-body"><code>${escape(task.path)}</code>
+        <input type="search" id="filter" autocomplete="off" placeholder="${tr("Find an object", "搜索场景物体")}" aria-label="${tr("Find an object", "搜索场景物体")}">
+        <div id="inventory"></div>
+      </div>
+    </details>`;
+  function filterObjects() {
+    const q = $("filter").value.trim().toLowerCase();
+    const group = (title, items) => {
+      const found = items.filter(o => o.name.toLowerCase().includes(q));
+      if (!found.length) return "";
+      return `<div class="group-head">${title} · ${found.length}</div>` + found.map(o =>
+        `<div class="asset">${escape(o.name)}${o.jointed ? `<small>${t().jointed}</small>` : ""}</div>`).join("");
+    };
+    $("inventory").innerHTML = group(t().dynamic, task.dynamic) + group(t().static, task.static.map(name => ({name})))
+      || `<p class="empty">${tr("No matching objects", "没有匹配的物体")}</p>`;
+  }
+  $("filter").oninput = filterObjects;
+  filterObjects();
+}
+
+const DEG = 180 / Math.PI;
+let joints = null;
+let jointKey = "";
+let activeGroup = "torso";
+let dragging = null;
+let pending = {};
+
+
+function shortName(name) {
+  return name.replace(/^(left|right)_/, "").replace(/^(lower_body|neck|arm)_joint_/, "J");
+}
+
+let selectedJoint = null;
+let viewCode = "loading";
+
+function updateViewStatus(code) {
+  viewCode = code;
+  const labels = {
+    live: tr("3D LIVE", "3D 实时"),
+    loading: tr("Loading D01…","正在加载 D01…"),
+    waiting: tr("Waiting for robot pose…","等待机器人姿态…"),
+    unavailable: tr("WebGL 2 unavailable. Joint controls are still available.","WebGL 2 不可用，仍可在下方调节关节。"),
+    mismatch: tr("Robot links do not match the current model.","机器人连杆与当前模型不匹配。"),
+    error: tr("Could not load the 3D model.","三维模型加载失败。"),
+  };
+  $("view-status").textContent = labels[code];
+  $("view-status").dataset.code = code;
+  for (const button of document.querySelectorAll(".viewer-tools button:not(#expand-view)")) button.disabled = code !== "live";
+}
+
+function viewButtons() {
+  const expanded = $("robot-dialog").open;
+  const actions = [
+    ["expand-view", expanded ? "shrink" : "expand", expanded ? tr("Close expanded view","收起三维视图") : tr("Expand 3D view","放大三维视图")],
+    ["zoom-in", "plus", tr("Zoom in","放大")], ["zoom-out","minus",tr("Zoom out","缩小")],
+    ["reset-view", "frame", tr("Fit robot","恢复视角")],
+  ];
+  for (const [id, image, label] of actions) {
+    const button = $(id);
+    button.innerHTML = icon(image);
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+  $("robot-canvas").setAttribute("aria-label",tr("Live 3D robot, select a link","实时三维机器人，点选连杆"));
+  $("robot-dialog").setAttribute("aria-label",t().joints);
+  updateViewStatus(viewCode);
+}
+
+function partGroup(part) {
+  if (!part || !joints) return null;
+  if (part.link === "left_hand_mount") return "left_hand";
+  if (part.link === "right_hand_mount") return "right_hand";
+  return joints.groups.find(group => group.joints.includes(part.joint))?.name;
+}
+
+function highlightJoint(name, scroll=false) {
+  selectedJoint = name;
+  robotView.select(activeGroup, name);
+  for (const row of $("joints").querySelectorAll(".joint")) {
+    const match = row.dataset.joint === name;
+    row.classList.toggle("selected", match);
+    if (match && scroll) {
+      const list = row.parentNode;
+      list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight-row.offsetHeight)/2;
+    }
+  }
+}
+
+function choosePart(group, joint=null) {
+  if (!group || !joints) return;
+  activeGroup = group;
+  renderJoints();
+  highlightJoint(joint, true);
+}
+
+function hoverPart(part) {
+  const group = partGroup(part);
+  $("robot-canvas").classList.toggle("over", !!group);
+  $("part-hint").textContent = group ? t().groups[group] + (part.joint ? " · " + shortName(part.joint) : "")
+    : part ? tr("Mobile base","移动底盘") : "";
+}
+
+const robotView = new D01RobotView($("robot-canvas"), part => choosePart(partGroup(part), part.joint), hoverPart, updateViewStatus);
+$("zoom-in").onclick = () => robotView.zoomAt(1.25);
+$("zoom-out").onclick = () => robotView.zoomAt(.8);
+$("reset-view").onclick = () => robotView.resetView();
+$("expand-view").onclick = () => {
+  const dialog = $("robot-dialog");
+  if (dialog.open) { dialog.close(); return; }
+  dialog.append($("joints-panel"));
+  dialog.showModal();
+  viewButtons();
+};
+$("robot-dialog").onclose = () => {
+  $("detail").before($("joints-panel"));
+  viewButtons();
+  $("expand-view").focus({preventScroll:true});
+};
+
+function drawGroupPicker() {
+  const short = {left_arm:"L arm", right_arm:"R arm", left_hand:"L hand", right_hand:"R hand"};
+  $("group-picker").innerHTML = joints.groups.map(({name}) => {
+    const label = t().groups[name] || name;
+    const text = lang === "en" ? short[name] || label : label;
+    return `<button type="button" data-group="${escape(name)}" aria-label="${escape(label)}" title="${escape(label)}"
+      aria-pressed="${name === activeGroup}" aria-controls="joints">${escape(text)}</button>`;
+  }).join("");
+}
+
+function renderJoints() {
+  const box = $("joints");
+  const running = state.status.code === "running" && !busy && !!joints;
+  $("home-all").disabled = !running;
+  if (!running) {
+    jointKey = "";
+    robotView.sync(null);
+    box.innerHTML = `<p class="empty">${t().joints_wait}</p>`;
+    $("joint-count").textContent = "";
+    $("group-picker").replaceChildren();
+    return;
+  }
+  const group = joints.groups.find(group => group.name === activeGroup) || joints.groups[0];
+  activeGroup = group.name;
+  const key = JSON.stringify([lang, state.revision, activeGroup, joints.joints]);
+  if (key !== jointKey) {
+    jointKey = key;
+    drawGroupPicker();
+    $("joint-count").textContent = tr(joints.joints.length + " joints", joints.joints.length + " 个关节");
+    const rows = group.joints.map(name => {
+      const i = joints.joints.indexOf(name);
+      const lo = (joints.lower[i] * DEG).toFixed(1), hi = (joints.upper[i] * DEG).toFixed(1);
+      return `<div class="joint" data-joint="${escape(name)}" data-index="${i}">
+        <label title="${escape(name)}">${escape(shortName(name))}</label>
+        <input type="range" min="${lo}" max="${hi}" step="0.1" aria-label="${escape(name)}">
+        <span class="measured"></span>
+        <input type="number" min="${lo}" max="${hi}" step="0.1" aria-label="${escape(name)}">
+      </div>`;
+    }).join("");
+    box.innerHTML = `<div class="joint-head row"><h3>${escape(t().groups[group.name] || group.name)}</h3>
+        <span>${tr(group.joints.length + " joints", group.joints.length + " 个关节")}</span>
+        <div class="spacer"></div>
+        <button type="button" class="quiet" data-home-group="${escape(group.name)}">${icon("reset")}${t().home_group}</button></div>
+      <div class="joint-labels"><span>${tr("Joint", "关节")}</span><span>${tr("Actual °","实测 °")}</span><span>${tr("Target °","目标 °")}</span></div>
+      <div class="joint-list ${group.name.endsWith("_hand") ? "hand" : ""}">${rows}</div>
+      <div class="row joint-footer">${icon("step")}<span>${tr("Simulation step", "仿真步数")}</span><span class="spacer"></span><span id="joints-state"></span></div>`;
+  }
+  $("joints-state").textContent = joints.step == null ? "—" : joints.step.toLocaleString();
+  for (const row of box.querySelectorAll(".joint")) {
+    const name = row.dataset.joint, i = Number(row.dataset.index);
+    const target = (pending[name] ?? inFlight?.positions[name] ?? joints.targets[i]) * DEG;
+    row.classList.toggle("selected", name === selectedJoint);
+    const [range, number] = row.querySelectorAll("input");
+    if (dragging !== range) range.value = target.toFixed(1);
+    fillSlider(range);
+    if (document.activeElement !== number) number.value = target.toFixed(1);
+    const measured = joints.positions[i] * DEG;
+    const label = row.querySelector(".measured");
+    label.textContent = (Math.abs(measured) < 0.05 ? 0 : measured).toFixed(1);
+    label.classList.toggle("off", Math.abs(measured - joints.targets[i] * DEG) > 3);
+  }
+}
+
+function fillSlider(range) {
+  const span = Number(range.max) - Number(range.min);
+  range.style.setProperty("--value", (span ? 100 * (range.value - range.min) / span : 0) + "%");
+}
+
+$("group-picker").addEventListener("click", event => {
+  const target = event.target.closest("[data-group]");
+  if (!target || !joints) return;
+  choosePart(target.dataset.group);
+  $("group-picker").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+});
+
+// Send the first input immediately. Coalesce faster updates without waiting for the 3D renderer.
+let inFlight = null;
+let sendTimer = 0;
+let lastSent = -Infinity;
+let homePending = false;
+function scheduleTargets() {
+  if (sendTimer || inFlight) return;
+  const delay = 16 - (performance.now() - lastSent);
+  if (delay > 0) sendTimer = setTimeout(flushTargets, delay);
+  else flushTargets();
+}
+function clearCommands() {
+  pending = {};
+  inFlight = null;
+  homePending = false;
+  clearTimeout(sendTimer);
+  sendTimer = 0;
+  dragging = null;
+}
+function queueTarget(name, degrees) {
+  if (!joints || !Number.isFinite(degrees)) return;
+  const i = joints.joints.indexOf(name);
+  pending[name] = Math.max(joints.lower[i], Math.min(joints.upper[i], degrees/DEG));
+  homePending = false;
+  scheduleTargets();
+}
+
+function goHome(group) {
+  if (!joints) return;
+  const names = group ? joints.groups.find(g => g.name === group).joints : joints.joints;
+  for (const name of names) pending[name] = joints.home[joints.joints.indexOf(name)];
+  homePending = !group;
+  renderJoints();
+  scheduleTargets();
+}
+$("home-all").onclick = () => goHome();
+
+function acceptSnapshot(next) {
+  // A delayed poll from before a command cannot move the slider back, and an older pose cannot move the model back.
+  if (joints && (next.revision < joints.revision || (next.step < joints.step && next.preview?.episode === joints.preview?.episode))) return;
+  joints = next;
+  robotView.sync(joints, state.revision);
+}
+
+async function flushTargets() {
+  sendTimer = 0;
+  if (!joints || inFlight || !Object.keys(pending).length) return;
+  lastSent = performance.now();
+  const request = {positions:pending,home:homePending};
+  inFlight = request;
+  pending = {};
+  homePending = false;
+  try {
+    const response = await fetch(request.home ? "/api/joints/home" : "/api/joints/targets", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:request.home ? undefined : JSON.stringify({positions:request.positions}),
+    });
+    const reply = await response.json();
+    if (inFlight !== request) return;
+    if (!response.ok) throw new Error(reply.error);
+    acceptSnapshot(reply);
+    $("joint-error").textContent = "";
+  } catch (e) {
+    if (inFlight === request) $("joint-error").textContent = t().joint_failed + " · " + e.message;
+  } finally {
+    if (inFlight === request) {
+      inFlight = null;
+      if (Object.keys(pending).length) scheduleTargets();
+      renderJoints();
+    }
+  }
+}
+
+async function refreshJoints() {
+  const revision = state.revision;
+  const online = () => state.status.code === "running" && !busy && state.revision === revision;
+  try {
+    if (!online()) return;
+    const response = await fetch("/api/joints", {cache:"no-store", signal:AbortSignal.timeout(3000)});
+    if (!response.ok) throw new Error(response.statusText);
+    const next = await response.json();
+    if (!online()) return;
+    acceptSnapshot(next);
+    render();
+    renderJoints();
+    updateProgress();
+  } catch (e) {
+    if (online()) {
+      joints = null;
+      robotView.sync(null);
+      renderJoints();
+      updateProgress();
+    }
+  } finally {
+    // A single outstanding read matches the panel's 50 ms publication period without queuing slow replies.
+    setTimeout(refreshJoints, document.hidden ? 500 : online() ? 50 : 250);
+  }
+}
+
+$("joints").addEventListener("pointerdown", event => {
+  const row = event.target.closest(".joint");
+  if (row) highlightJoint(row.dataset.joint);
+  if (event.target.type === "range") dragging = event.target;
+});
+for (const type of ["pointerup", "pointercancel"]) document.addEventListener(type, () => { dragging = null; });
+$("joints").addEventListener("input", event => {
+  const row = event.target.closest(".joint");
+  if (row && event.target.type === "range") {
+    fillSlider(event.target);
+    row.querySelector("input[type=number]").value = event.target.value;
+    queueTarget(row.dataset.joint, parseFloat(event.target.value));
+  }
+});
+$("joints").addEventListener("change", event => {
+  const row = event.target.closest(".joint");
+  if (row && event.target.type === "number") {
+    queueTarget(row.dataset.joint, parseFloat(event.target.value));
+    renderJoints();
+  }
+});
+$("joints").addEventListener("click", event => {
+  const group = event.target.closest("[data-home-group]")?.dataset.homeGroup;
+  if (group) goHome(group);
+});
+
+let rendered = "";
+let catalogKey = "";
+function render() {
+  renderStatus();
+  renderQuality();
+  // Rebuild the cards only when something they show changed, so polling never swallows a click.
+  $("catalog").hidden = state.scenes.length <= 1;
+  const key = JSON.stringify([lang, selected, busy, state.current, state.status, state.revision, liveReport()?.joint_units]);
+  if (key === rendered) return;
+  rendered = key;
+  renderInspector();
+  // Keep card nodes in place between the first and second click of a double-click.
+  const gridKey = JSON.stringify([lang, state.current, state.revision]);
+  if (catalogKey !== gridKey) {
+    catalogKey = gridKey;
+    renderGrid();
+  } else {
+    for (const card of $("grid").children) card.classList.toggle("selected", card.dataset.path === selected);
+  }
+  renderDetail();
+  renderJoints();
+}
+
+async function refresh() {
+  try {
+    const latest = await (await fetch("/api/state")).json();
+    if (state.revision !== latest.revision || latest.status.code !== "running") {
+      joints = null;
+      qualityError = "";
+      clearCommands();
+    }
+    state = latest;
+  } catch (e) { return; }
+  if (!selected || !state.scenes.some((s) => s.path === selected)) selected = state.current || state.scenes[0]?.path;
+  render();
+}
+
+async function select(path) {
+  $("catalog").open = false;
+  busy = true; render();
+  try {
+    const response = await fetch("/api/scene", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path }),
+    });
+    if (!response.ok) alert(`${t().switch_failed}: ${(await response.json()).error}`);
+  } finally {
+    busy = false;
+    await refresh();
+  }
+}
+
+$("grid").addEventListener("click", (event) => {
+  const card = event.target.closest(".card");
+  if (!card) return;
+  selected = card.dataset.path;
+  render();
+});
+$("grid").addEventListener("dblclick", (event) => {
+  const card = event.target.closest(".card");
+  if (card && card.dataset.path !== state.current && !busy) select(card.dataset.path);
+});
+$("search").addEventListener("input", (event) => { query = event.target.value.trim(); renderGrid(); });
+$("lang").addEventListener("click", event => {
+  const next = event.target.dataset.lang;
+  if (!next || lang === next) return;
+  lang = next;
+  const url = new URL(location.href);
+  if (lang === "zh") url.searchParams.set("lang", lang);
+  else url.searchParams.delete("lang");
+  history.replaceState(null, "", url);
+  renderStatic();
+  render();
+});
+
+renderStatic();
+refresh().then(refreshJoints);
+setInterval(refresh, 1000);
+</script>
+</body>
+</html>

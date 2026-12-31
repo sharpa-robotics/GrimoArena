@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Asset"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Asset" (
+    prepend references = @../../../../sharpa_d01/assets/real2sim_kosmo/source/assets/light_bulb.usdz@
+)
+{
+    over "ReviewedCollision"
+    {
+        # Use the screw base's convex hull for the loose bulb on the shelf.
+        over "mesh_000"
+        {
+            int newton:sdfMaxResolution = None
+            float newton:sdfNarrowBandInner = None
+            float newton:sdfNarrowBandOuter = None
+            float newton:sdfPadding = None
+            token newton:sdfTextureFormat = None
+            uniform token physics:approximation = "convexHull"
+        }
+    }
+}
