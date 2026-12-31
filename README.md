@@ -2,7 +2,7 @@
 
 # GrimoArena
 
-### Robot-Use Agents or Imitation Learning? A Benchmark Suite for Mobile Dexterous Manipulation
+### Robot-Use Agents or Imitation Learning?<br>A Benchmark Suite for Mobile Dexterous Manipulation
 
 [![IsaacSim](https://img.shields.io/badge/IsaacSim-6.2.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)
 [![IsaacLab](https://img.shields.io/badge/IsaacLab-3.0.0-silver.svg)](https://github.com/isaac-sim/IsaacLab)
@@ -80,7 +80,6 @@ Type `/` (`$` in Codex) to list the skills, and start with this one:
 | [`/train-d01-policy`](skills/user/train-d01-policy/SKILL.md) | Trains an imitation learning policy on the demonstrations and starts its policy server |
 | [`/visualize-d01-policy-vs-gt`](skills/user/visualize-d01-policy-vs-gt/SKILL.md) | Plays a policy's action chunks against the recording in rerun |
 | [`/evaluate-d01-policy`](skills/user/evaluate-d01-policy/SKILL.md) | Scores a policy in closed loop on the Grimo tasks under conditions A, B and C |
-| [`/use-d01-client`](skills/user/use-d01-client/SKILL.md) | Reads D01's observations and sends joint actions from your own code, through the `d01` CLI or MCP (needs the North SDK) |
 
 The leaderboard uses its own layouts, lightings and scenes, which are not published, so scores under the public setting
 do not compare with it.
@@ -185,7 +184,7 @@ changes. To drive a single simulation step by step from your own Python code ins
 | `sharpa_policy_zoo/` | Policies and agents, each with its own environment |
 | `sharpa_bench/` | Training launcher, offline evaluation and agent programs |
 | `skills/` | Agent skills |
-| `tools/` | Standalone D01 client package and maintenance scripts |
+| `tools/` | Maintenance scripts |
 
 `isaaclab_arena*/`, `docs/`, `docker/` and `submodules/` come from Isaac Lab-Arena, the framework this repository extends.
 
