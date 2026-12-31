@@ -105,13 +105,13 @@ To run the commands yourself, see [imitation learning policies](sharpa_policy_zo
 ## Installation
 
 `/setup-arena` runs these steps for you. Requires 64-bit Linux (Ubuntu 22.04 or later), an NVIDIA RTX GPU,
-[uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com).
+[uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com). We use an RTX 4090 with driver 580.
 
 ```bash
 git clone https://github.com/sharpa-robotics/GrimoArena.git grimo-arena
 cd grimo-arena
 
-# Robot, room and object models, then Isaac Lab
+# Robot, room and object models (about 1 GB), then Isaac Lab
 git lfs install
 git lfs pull
 git submodule update --init --recursive
@@ -194,7 +194,8 @@ The code is released under the [Apache 2.0 License](LICENSE.md).
 
 The robot, room and object models and the task scenes are for non-commercial use under
 [CC BY-NC 4.0](sharpa_d01/assets/LICENSE.md). So are the dataset, the checkpoints, the RAX and ASPIRE programs and the
-floor textures; the HDR maps are CC0 from Poly Haven.
+floor textures; the HDR maps are CC0 from Poly Haven. Brand names and logos on the objects belong to their owners and are
+not covered by the license.
 
 The four control libraries of the simulated D01 and their parameters are for non-commercial use under
 [PolyForm Noncommercial 1.0.0](sharpa_d01/control/native_sdk/LICENSE.md).
