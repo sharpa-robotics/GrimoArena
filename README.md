@@ -131,13 +131,16 @@ Docker is also supported; see the [user guide](SHARPA_USER_GUIDE.md).
 
 | Hugging Face repository | Contents | Size |
 |---|---|---|
-| [GrimoArena](https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena) | The 2,400 demonstrations | 878 GB |
+| [GrimoArena](https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena) | The 2,400 demonstrations, one folder per task | 878 GB |
 | [GrimoArena-checkpoints](https://huggingface.co/Sharpa-Robotics/GrimoArena-checkpoints) | Weights of the 14 imitation learning policies, one folder each | 228 GB |
 | [GrimoArena-assets](https://huggingface.co/datasets/Sharpa-Robotics/GrimoArena-assets) | Backgrounds and floors for condition C, RAX and ASPIRE programs, evaluation videos | 8 GB |
 
 Download only what you need:
 
 ```bash
+# Demonstrations of one task
+uvx hf download Sharpa-Robotics/GrimoArena --repo-type dataset --include "T01_*/*" --local-dir ~/grimo_data
+
 # Weights of one policy
 uvx hf download Sharpa-Robotics/GrimoArena-checkpoints --include "pi0/*" --local-dir ~/grimo_checkpoints
 
