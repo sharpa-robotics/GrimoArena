@@ -202,7 +202,7 @@ The four control libraries of the simulated D01 and their parameters are for non
 Checkpoints also follow the terms of the weights they were fine-tuned from. Isaac Sim includes components under
 [NVIDIA's own terms](https://docs.isaacsim.omniverse.nvidia.com/latest/common/NVIDIA_Omniverse_License_Agreement.html),
 and the pretrained weights of each policy keep the license of their authors; see the
-[list of weights](sharpa_policy_zoo/README.md#预训练权重来源).
+[list of weights](sharpa_policy_zoo/README.md#pretrained-weights).
 
 ## Citation
 
